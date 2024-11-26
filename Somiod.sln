@@ -5,6 +5,10 @@ VisualStudioVersion = 17.11.35303.130
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Middleware", "Middleware\Middleware.csproj", "{6CD6DD16-0885-4D63-B86B-C48BB3999253}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Remote", "Remote\Remote.csproj", "{462C1D4F-E388-428D-ADA3-4989439BED94}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TestAplication", "TestAplication\TestAplication.csproj", "{3E174B9F-E4F6-48ED-84AC-36DD0B0DAD8A}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -15,6 +19,14 @@ Global
 		{6CD6DD16-0885-4D63-B86B-C48BB3999253}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{6CD6DD16-0885-4D63-B86B-C48BB3999253}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{6CD6DD16-0885-4D63-B86B-C48BB3999253}.Release|Any CPU.Build.0 = Release|Any CPU
+		{462C1D4F-E388-428D-ADA3-4989439BED94}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{462C1D4F-E388-428D-ADA3-4989439BED94}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{462C1D4F-E388-428D-ADA3-4989439BED94}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{462C1D4F-E388-428D-ADA3-4989439BED94}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3E174B9F-E4F6-48ED-84AC-36DD0B0DAD8A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3E174B9F-E4F6-48ED-84AC-36DD0B0DAD8A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3E174B9F-E4F6-48ED-84AC-36DD0B0DAD8A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3E174B9F-E4F6-48ED-84AC-36DD0B0DAD8A}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
