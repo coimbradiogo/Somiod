@@ -14,7 +14,7 @@ namespace Middleware.Models
         [XmlElement("name")]
         public string Name { get; set; }
         [XmlElement("creation_dt")]
-        public DateTime Creation_dt { get; set; }
+        public DateTime Creation_datetime { get; set; }
         [XmlElement("parent")]
         public int Parent { get; set; }
         [XmlElement("event")]
@@ -23,5 +23,7 @@ namespace Middleware.Models
         public string Endpoint { get; set; }
         [XmlElement("res_type")]
         public string Res_type { get; set; }
+        [XmlElement("enabled")]
+        public string Enabled { get; set; }
     }
 }

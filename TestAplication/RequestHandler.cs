@@ -249,7 +249,7 @@ namespace TestAplication
             try
             {
                 // Creates the Object Application
-                Middleware.Models.Subscription subscription = new Middleware.Models.Subscription
+                Middleware.Models.Notification subscription = new Middleware.Models.Notification
                 {
                     Name = subscriptionName,
                     Res_type = "subscription",
