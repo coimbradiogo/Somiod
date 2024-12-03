@@ -137,7 +137,7 @@ namespace TestAplication
             {
 
                 // Creates the Object Application
-                Middleware.Models.Container Container = new Middleware.Models.Container
+                Middleware.Models.Containers Container = new Middleware.Models.Containers
                 {
                     Name = ContainerName,
                     Res_type = "container"
@@ -170,7 +170,7 @@ namespace TestAplication
                 // Creates and Executes a PUT request
                 RestRequest request = new RestRequest(requestURI, Method.Put);
 
-                Middleware.Models.Container Container = new Middleware.Models.Container
+                Middleware.Models.Containers Container = new Middleware.Models.Containers
                 {
                     Name = newContainerName,
                     Res_type = "container"
@@ -225,7 +225,7 @@ namespace TestAplication
             try
             {
                 // Creates the Object Application
-                Middleware.Models.Data data = new Middleware.Models.Data
+                Middleware.Models.Record data = new Middleware.Models.Record
                 {
                     Content = dataContent,
                     Res_type = "data"
