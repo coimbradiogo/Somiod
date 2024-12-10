@@ -26,15 +26,15 @@ namespace Middleware.Controllers
         {
 
             //Verify if it has a header
-            if (!Request.Headers.Contains("somiod-discover"))
+            if (!Request.Headers.Contains("somiod-locate"))
             {
                 return BadRequest();
             }
 
-            var discoverHeaderValue = Request.Headers.GetValues("somiod-discover")?.FirstOrDefault();
+            var locateHeaderValue = Request.Headers.GetValues("somiod-locate")?.FirstOrDefault();
 
             //Verify if the header is corresponding to application
-            if (string.IsNullOrEmpty(discoverHeaderValue) || !discoverHeaderValue.Equals("application", StringComparison.OrdinalIgnoreCase))
+            if (string.IsNullOrEmpty(locateHeaderValue) || !locateHeaderValue.Equals("application", StringComparison.OrdinalIgnoreCase))
             {
 
                 return Unauthorized();
@@ -172,15 +172,15 @@ namespace Middleware.Controllers
         public IHttpActionResult GetAllContainers(string application_name)
         {
             //Verify if it has a header
-            if (!Request.Headers.Contains("somiod-discover"))
+            if (!Request.Headers.Contains("somiod-locate"))
             {
                 return BadRequest("Does not have container in header");
             }
 
-            var discoverHeaderValue = Request.Headers.GetValues("somiod-discover")?.FirstOrDefault();
+            var locateHeaderValue = Request.Headers.GetValues("somiod-locate")?.FirstOrDefault();
 
             //Verify if the header is null or has the "container" 
-            if (string.IsNullOrEmpty(discoverHeaderValue) || !discoverHeaderValue.Equals("container", StringComparison.OrdinalIgnoreCase))
+            if (string.IsNullOrEmpty(locateHeaderValue) || !locateHeaderValue.Equals("container", StringComparison.OrdinalIgnoreCase))
             {
 
                 return Unauthorized();
@@ -304,15 +304,15 @@ namespace Middleware.Controllers
         public IHttpActionResult GetAllDataFromContainer(string application_name, string container_name)
         {
             // Verify if it has a header
-            if (!Request.Headers.Contains("somiod-discover"))
+            if (!Request.Headers.Contains("somiod-locate"))
             {
                 return BadRequest("Does not have data in header");
             }
 
-            var discoverHeaderValue = Request.Headers.GetValues("somiod-discover")?.FirstOrDefault();
+            var locateHeaderValue = Request.Headers.GetValues("somiod-locate")?.FirstOrDefault();
 
             // Verify if the header is null or has the "record" 
-            if (string.IsNullOrEmpty(discoverHeaderValue) || !discoverHeaderValue.Equals("record", StringComparison.OrdinalIgnoreCase))
+            if (string.IsNullOrEmpty(locateHeaderValue) || !locateHeaderValue.Equals("record", StringComparison.OrdinalIgnoreCase))
             {
                 return Unauthorized();
             }
