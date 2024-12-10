@@ -36,10 +36,10 @@ namespace Middleware.Handler
                     // Set parameters for the SQL command
                     command.Parameters.AddWithValue("@name", name);
                     command.Parameters.AddWithValue("@content", content);
-                    command.Parameters.AddWithValue("@creation_dt", DateTime.Now);
+                    command.Parameters.AddWithValue("@creation_datetime", DateTime.Now);
 
                     // Retrieve container from the database
-                    Models.Record container = ContainerHandler.GetContainerInDatabase(application_name, container_name);
+                    Models.Containers container = ContainerHandler.GetContainerInDatabase(application_name, container_name);
 
                     if (container == null)
                     {
