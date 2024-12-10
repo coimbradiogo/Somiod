@@ -46,7 +46,7 @@
             // 
             // pictureBox1
             // 
-            this.pictureBox1.Image = global::television.Properties.Resources.television_off;
+            this.pictureBox1.Image = global::television.Properties.Resources.television_on1;
             this.pictureBox1.Location = new System.Drawing.Point(448, 12);
             this.pictureBox1.Name = "pictureBox1";
             this.pictureBox1.Size = new System.Drawing.Size(340, 426);

@@ -181,11 +181,11 @@ namespace television
                     if (lastData.Equals("ON"))
                     {
 
-                        pictureBox1.Image = Properties.Resources.television_on;
+                        pictureBox1.Image = Properties.Resources.television_on1;
                     }
                     else if (lastData.Equals("OFF"))
                     {
-                        pictureBox1.Image = Properties.Resources.television_off;
+                        pictureBox1.Image = Properties.Resources.television_off1;
                     }
                 }
                 else
@@ -254,11 +254,11 @@ namespace television
 
             if (message.Equals("ON"))
             {
-                pictureBox1.Image = Properties.Resources.television_on;
+                pictureBox1.Image = Properties.Resources.television_on1;
             }
             else if (message.Equals("OFF"))
             {
-                pictureBox1.Image = Properties.Resources.television_off;
+                pictureBox1.Image = Properties.Resources.television_off1;
             }
         }
         private Middleware.Models.Application createApplication(string applicationName)
