@@ -26,12 +26,12 @@ namespace Middleware.Controllers
         {
 
             //Verify if it has a header
-            if (!Request.Headers.Contains("somiod-discover"))
+            if (!Request.Headers.Contains("somiod-locate"))
             {
                 return BadRequest();
             }
 
-            var discoverHeaderValue = Request.Headers.GetValues("somiod-discover")?.FirstOrDefault();
+            var discoverHeaderValue = Request.Headers.GetValues("somiod-locate")?.FirstOrDefault();
 
             //Verify if the header is corresponding to application
             if (string.IsNullOrEmpty(discoverHeaderValue) || !discoverHeaderValue.Equals("application", StringComparison.OrdinalIgnoreCase))

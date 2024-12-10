@@ -17,7 +17,7 @@ namespace TestAplication
             {
                 // Creates and Executes a GET request
                 RestRequest request = new RestRequest(requestUri, Method.Get);
-                request.AddHeader("somiod-discover", res_type);
+                request.AddHeader("somiod-locate", res_type);
                 RestResponse response = client.Execute(request);
 
                 // Creates the XDocument
