@@ -8,7 +8,7 @@ namespace TestAplication
 {
     public partial class Form1 : Form
     {
-        string baseURI = @"http://localhost:52885";
+        string baseURI = @"https://localhost:44366";
         RestClient client = null;
         public Form1()
         {

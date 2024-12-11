@@ -8,7 +8,7 @@ namespace Remote
 {
     public partial class Remote : Form
     {
-        string baseURI = @"http://localhost:44366";
+        string baseURI = @"https://localhost:44366";
         RestClient client = null;
 
         public Remote()

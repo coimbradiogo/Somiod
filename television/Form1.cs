@@ -20,7 +20,7 @@ namespace television
     {
         MqttClient mClient = null;
         string endpoint = "127.0.0.1";
-        string baseURI = @"http://localhost:52885";
+        string baseURI = @"https://localhost:44366";
         RestClient client = null;
         string aContainer = "";
         string eventMqt = "";
