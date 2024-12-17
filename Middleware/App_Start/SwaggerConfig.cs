@@ -3,7 +3,8 @@ using WebActivatorEx;
 using Middleware;
 using Swashbuckle.Application;
 
-[assembly: PreApplicationStartMethod(typeof(SwaggerConfig), "Register")]
+//[assembly: PreApplicationStartMethod(typeof(SwaggerConfig), "Register")]
+[assembly: WebActivatorEx.PreApplicationStartMethod(typeof(SwaggerConfig), "Register")]
 
 namespace Middleware
 {
@@ -176,6 +177,8 @@ namespace Middleware
                         // alternative implementation for ISwaggerProvider with the CustomProvider option.
                         //
                         //c.CustomProvider((defaultProvider) => new CachingSwaggerProvider(defaultProvider));
+                        c.PrettyPrint(); // Indenta o JSON do Swagger
+                        //c.IncludeXmlComments(GetXmlCommentsPath()); // Opcional para incluir XML comments
                     })
                 .EnableSwaggerUi(c =>
                     {
@@ -249,7 +252,12 @@ namespace Middleware
                         // "apiKeyIn" can either be "query" or "header"
                         //
                         //c.EnableApiKeySupport("apiKey", "header");
+                        c.DocumentTitle("Middleware API - Swagger UI");
                     });
+        }
+        private static string GetXmlCommentsPath()
+        {
+            return System.AppDomain.CurrentDomain.BaseDirectory + @"bin\Middleware.xml";
         }
     }
 }
