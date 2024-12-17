@@ -13,19 +13,19 @@ namespace Middleware.Handler
     {
         static string connStr = Properties.Settings.Default.connStr;
 
-        public static int PostToDatabase(Record data, string application_name, string container_name,string name)
+        public static int PostToDatabase(Record record, string application_name, string container_name,string name)
         {
             int idInserted = -1;
 
             // Parse XML content
             XmlDocument doc = new XmlDocument();
-            doc.LoadXml(data.Content);
+            doc.LoadXml(record.Content);
 
             // Establish database connection
             using (SqlConnection connection = new SqlConnection(connStr))
             {
                 // Define the SQL insert command
-                string insertCmd = "INSERT INTO Data (name, content, creation_dt, parent) VALUES (@name, @content, @creation_datetime, @parent)";
+                string insertCmd = "INSERT INTO Record (name, content, creation_datetime, parent) VALUES (@name, @content, @creation_datetime, @parent)";
 
                 // Create SqlCommand with parameters
                 using (SqlCommand command = new SqlCommand(insertCmd, connection))
@@ -64,16 +64,16 @@ namespace Middleware.Handler
                         }
 
                         // Retrieve the last inserted data record
-                        Record newData = GetLastInsertedInDatabaseByContainer(container.Id);
+                        Record newRecord = GetLastInsertedInDatabaseByContainer(container.Id);
 
                         // Check if the newly created data record was found
-                        if (newData == null)
+                        if (newRecord == null)
                         {
                             throw new Exception("Can't find newly created data record in the database");
                         }
 
                         // Set the ID of the inserted record
-                        idInserted = newData.Id;
+                        idInserted = newRecord.Id;
                     }
                     catch (SqlException ex)
                     {
@@ -94,10 +94,10 @@ namespace Middleware.Handler
             using (SqlConnection connection = new SqlConnection(connStr))
             {
                 // Define the SQL select command to retrieve the last inserted data record by container ID
-                string searchNewlyInsertedData = "SELECT TOP 1 * FROM Data WHERE Parent = @parent ORDER BY Id DESC";
+                string searchNewlyInsertedRecord = "SELECT TOP 1 * FROM Record WHERE Parent = @parent ORDER BY Id DESC";
 
                 // Create SqlCommand with parameters
-                using (SqlCommand cmdSelect = new SqlCommand(searchNewlyInsertedData, connection))
+                using (SqlCommand cmdSelect = new SqlCommand(searchNewlyInsertedRecord, connection))
                 {
                     // Add container ID as a parameter
                     cmdSelect.Parameters.AddWithValue("@parent", container_id);
@@ -140,7 +140,7 @@ namespace Middleware.Handler
 
 
 
-        public static Record GetDataFromDatabase(string application_name, string container_name, int data_id)
+        public static Record GetRecordFromDatabase(string application_name, string container_name, int record_id)
         {
             // Establish database connection
             using (SqlConnection connection = new SqlConnection(connStr))
@@ -162,11 +162,11 @@ namespace Middleware.Handler
                 }
 
                 // Set up the command to search for the object by name
-                string searchCommand = "SELECT * FROM Data WHERE Id = @Id and Parent = @Parent";
+                string searchCommand = "SELECT * FROM Record WHERE Id = @Id and Parent = @Parent";
                 using (SqlCommand command = new SqlCommand(searchCommand, connection))
                 {
                     // Add parameters for data ID and container ID
-                    command.Parameters.AddWithValue("@Id", data_id);
+                    command.Parameters.AddWithValue("@Id", record_id);
                     command.Parameters.AddWithValue("@Parent", container.Id);
 
                     try
@@ -179,7 +179,7 @@ namespace Middleware.Handler
                         if (reader.Read())
                         {
                             // Create a new object using the data from the database
-                            Record data = new Record
+                            Record record = new Record
                             {
                                 Id = (int)reader["id"],
                                 Name = (string)reader["name"],
@@ -187,7 +187,7 @@ namespace Middleware.Handler
                                 Creation_dt = (DateTime)reader["creation_dt"],
                                 Parent = (int)reader["parent"]
                             };
-                            return data;
+                            return record;
                         }
                         else
                         {
@@ -204,24 +204,24 @@ namespace Middleware.Handler
                 }
             }
         }
-        public static void DeleteFromDatabase(string application_name, string container_name, string data_name)
+        public static void DeleteFromDatabase(string application_name, string container_name, string record_name)
         {
-            // Find the data
-            Record obj = GetDataByName(application_name, container_name, data_name);
+            // Find the record
+            Record obj = GetRecordByName(application_name, container_name, record_name);
             if (obj == null)
             {
-                throw new Exception("Data Not Found");
+                throw new Exception("Record Not Found");
             }
 
 
             using (SqlConnection connection = new SqlConnection(connStr))
             {
                 // Set up the command to delete object from the database
-                string deleteCommand = "DELETE FROM Data WHERE name = @Name";
+                string deleteCommand = "DELETE FROM Record WHERE name = @Name";
                 using (SqlCommand command = new SqlCommand(deleteCommand, connection))
                 {
-                    // Add parameter for data name
-                    command.Parameters.AddWithValue("@Name", data_name);
+                    // Add parameter for record name
+                    command.Parameters.AddWithValue("@Name", record_name);
 
                     try
                     {
@@ -243,8 +243,8 @@ namespace Middleware.Handler
 
         public static List<Record> GetAllDataFromContainer(string application_name, string container_name)
         {
-            // Creates a list for all data entries
-            List<Record> dataList = new List<Record>();
+            // Creates a list for all record entries
+            List<Record> recordList = new List<Record>();
             
             using (SqlConnection connection = new SqlConnection(connStr))
             {
@@ -255,8 +255,8 @@ namespace Middleware.Handler
                 {
                     throw new Exception($"No container named {container_name} in application {application_name}");
                 }
-                //Gets all data from container
-                string searchCommand = "SELECT * FROM Data WHERE Parent = @Parent";
+                //Gets all Record from container
+                string searchCommand = "SELECT * FROM Record WHERE Parent = @Parent";
                 using (SqlCommand command = new SqlCommand(searchCommand, connection))
                 {
                     command.Parameters.AddWithValue("@Parent", container.Id);
@@ -269,7 +269,7 @@ namespace Middleware.Handler
                         //Reads each data entrie
                         while (reader.Read())
                         {
-                            Record data = new Record
+                            Record Record = new Record
                             {
                                 Id = (int)reader["id"],
                                 Name = (string)reader["name"],
@@ -278,7 +278,7 @@ namespace Middleware.Handler
                                 Parent = (int)reader["parent"]
                             };
                             //Add the entrie to the list
-                            dataList.Add(data);
+                            recordList.Add(Record);
                         }
                     }
                     catch (SqlException ex)
@@ -289,10 +289,10 @@ namespace Middleware.Handler
                 }
             }
 
-            return dataList;
+            return recordList;
         }
 
-        public static Record GetDataByName(string application_name, string container_name, string data_name)
+        public static Record GetRecordByName(string application_name, string container_name, string record_name)
         {
             // Establish database connection
             using (SqlConnection connection = new SqlConnection(connStr))
@@ -314,12 +314,12 @@ namespace Middleware.Handler
                 }
 
                 // Define the SQL select command to retrieve the data record by name and container ID
-                string searchCommand = "SELECT * FROM Data WHERE name = @name and Parent = @Parent";
+                string searchCommand = "SELECT * FROM Record WHERE name = @name and Parent = @Parent";
 
                 // Create SqlCommand with parameters
                 using (SqlCommand command = new SqlCommand(searchCommand, connection))
                 {
-                    command.Parameters.AddWithValue("@name", data_name);
+                    command.Parameters.AddWithValue("@name", record_name);
                     command.Parameters.AddWithValue("@Parent", container.Id);
 
                     try
@@ -332,7 +332,7 @@ namespace Middleware.Handler
                             if (reader.Read())
                             {
                                 // Create a new Data object using the data from the database
-                                Record data = new Record
+                                Record record = new Record
                                 {
                                     Id = (int)reader["id"],
                                     Name = (string)reader["name"],
@@ -340,7 +340,7 @@ namespace Middleware.Handler
                                     Creation_dt = (DateTime)reader["creation_datetime"],
                                     Parent = (int)reader["parent"]
                                 };
-                                return data;
+                                return record;
                             }
                             else
                             {
@@ -358,7 +358,7 @@ namespace Middleware.Handler
             }
         }
 
-        public static void PublishDataToMosquitto(string application_name, string container_name, Record data, string eventMqt)
+        public static void PublishDataToMosquitto(string application_name, string container_name, Record record, string eventMqt)
         {
             // Create an instance of MqttClient
             MqttClient mcClient = new MqttClient("127.0.0.1");
@@ -375,7 +375,7 @@ namespace Middleware.Handler
             // Define the MQTT topic based on application and container names
             string topic = application_name + "/" + container_name;
             // Publish the data to the MQTT topic
-            mcClient.Publish(topic, Encoding.UTF8.GetBytes(eventMqt + ";" + data.Content));
+            mcClient.Publish(topic, Encoding.UTF8.GetBytes(eventMqt + ";" + record.Content));
 
        
         }

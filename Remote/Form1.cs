@@ -60,15 +60,25 @@ namespace Remote
         private void GetContainersFromApplication()
         {
             containerComboBox.Items.Clear();
+
+            if (appComboBox.SelectedItem == null)
+            {
+                MessageBox.Show("Please select an application first.");
+                return;
+            }
+
             string applicationSelected = appComboBox.SelectedItem.ToString();
-            // Creates and Executes a GET request
-            RestRequest request = new RestRequest("/api/somiod/" + applicationSelected + "/containers", Method.Get);
+
+            // Criação da requisição
+            RestRequest request = new RestRequest($"/api/somiod/{applicationSelected}/containers", Method.Get);
             request.AddHeader("somiod-locate", "container");
+
+            // Execução da requisição
             RestResponse response = client.Execute(request);
 
             if (response.StatusCode != HttpStatusCode.OK)
             {
-                MessageBox.Show("Could not retrieve containers due to bad request");
+                MessageBox.Show($"Could not retrieve containers: {response.StatusCode}\n{response.Content}");
                 return;
             }
 
@@ -77,15 +87,16 @@ namespace Remote
                 XmlDocument xmlDoc = new XmlDocument();
                 xmlDoc.LoadXml(response.Content);
 
-                XmlNamespaceManager ns = new XmlNamespaceManager(xmlDoc.NameTable);
-                ns.AddNamespace("ns", "urn:ipl:somiod:schemas");
+                // Ajuste na seleção dos nós
+                XmlNodeList list = xmlDoc.SelectNodes("//Containers/name");
 
-                XmlNodeList list = xmlDoc.SelectNodes("/ArrayOfContainer/Container/name");
-
-                if (list == null)
+                if (list == null || list.Count == 0)
                 {
-                    MessageBox.Show("No containers in this application");
+                    MessageBox.Show("No containers found in this application.");
+                    return;
                 }
+
+                // Adicionar os nomes dos containers ao ComboBox
                 foreach (XmlNode item in list)
                 {
                     containerComboBox.Items.Add(item.InnerText);
@@ -93,7 +104,7 @@ namespace Remote
             }
             catch (Exception ex)
             {
-                // Handle the XML parsing exception or any other exception if needed
+                MessageBox.Show($"Error parsing response: {ex.Message}");
                 Console.WriteLine($"Error: {ex.Message}");
             }
         }
@@ -124,7 +135,7 @@ namespace Remote
                 Middleware.Models.Record record = new Middleware.Models.Record
                 {
                     Content = "ON",
-                    Res_type = "data"
+                    Res_type = "record"
                 };
                 
                 string application = appComboBox.SelectedItem.ToString();
@@ -157,7 +168,7 @@ namespace Remote
                 Middleware.Models.Record record = new Middleware.Models.Record
                 {
                     Content = "OFF",
-                    Res_type = "data"
+                    Res_type = "record"
                 };
 
                 string application = appComboBox.SelectedItem.ToString();

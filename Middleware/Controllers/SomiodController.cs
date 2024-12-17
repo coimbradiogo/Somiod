@@ -283,14 +283,14 @@ namespace Middleware.Controllers
         {
             try
             {
-                Record data = RecordHandler.GetDataByName(application_name, container_name, record_name);
+                Record record = RecordHandler.GetDataByName(application_name, container_name, record_name);
 
-                if (data == null)
+                if (record == null)
                 {
                     return NotFound();
                 }
 
-                return Ok(data);
+                return Ok(record);
             }
 
             catch (Exception)
@@ -330,7 +330,7 @@ namespace Middleware.Controllers
                     return NotFound();
                 }
 
-                return BadRequest("Could not retrieve data");
+                return BadRequest("Could not retrieve record");
             }
 
             if (RecordList == null || !RecordList.Any())
@@ -393,8 +393,8 @@ namespace Middleware.Controllers
                     }
                     break;
 
-                case "subscription":
-                    // Handle 'subscription'
+                case "notification":
+                    // Handle 'notification'
                     string name = requestRecord.Element("name")?.Value;
                     string Event = requestRecord.Element("event")?.Value;
                     string Endpoint = requestRecord.Element("endpoint")?.Value;
