@@ -62,27 +62,27 @@ namespace TestAplication
             this.buttonGetContainer = new System.Windows.Forms.Button();
             this.buttonGetAllContainers = new System.Windows.Forms.Button();
             this.tabPage3 = new System.Windows.Forms.TabPage();
-            this.buttonDELETEData = new System.Windows.Forms.Button();
-            this.textBoxDataID = new System.Windows.Forms.TextBox();
+            this.buttonDELETERecord = new System.Windows.Forms.Button();
+            this.textBoxRecordID = new System.Windows.Forms.TextBox();
             this.label11 = new System.Windows.Forms.Label();
-            this.buttonPOSTData = new System.Windows.Forms.Button();
-            this.richTextBoxDataContent = new System.Windows.Forms.RichTextBox();
+            this.buttonPOSTRecord = new System.Windows.Forms.Button();
+            this.richTextBoxRecordContent = new System.Windows.Forms.RichTextBox();
             this.label10 = new System.Windows.Forms.Label();
-            this.textBoxContainerNameData = new System.Windows.Forms.TextBox();
+            this.textBoxContainerNameRecord = new System.Windows.Forms.TextBox();
             this.label9 = new System.Windows.Forms.Label();
-            this.textBoxApplicationNameData = new System.Windows.Forms.TextBox();
+            this.textBoxApplicationNameRecord = new System.Windows.Forms.TextBox();
             this.label8 = new System.Windows.Forms.Label();
             this.tabPage4 = new System.Windows.Forms.TabPage();
-            this.buttonPOSTSubscription = new System.Windows.Forms.Button();
+            this.buttonPOSTNotification = new System.Windows.Forms.Button();
             this.textBoxEndPoint = new System.Windows.Forms.TextBox();
             this.label17 = new System.Windows.Forms.Label();
-            this.comboBoxSubscriptionEvents = new System.Windows.Forms.ComboBox();
+            this.comboBoxNotificationEvents = new System.Windows.Forms.ComboBox();
             this.label15 = new System.Windows.Forms.Label();
-            this.textBoxSubscriptionNamePOST = new System.Windows.Forms.TextBox();
+            this.textBoxNotificationNamePOST = new System.Windows.Forms.TextBox();
             this.label14 = new System.Windows.Forms.Label();
-            this.buttonDELETESubscription = new System.Windows.Forms.Button();
-            this.textBoxContainerNameSubscription = new System.Windows.Forms.TextBox();
-            this.textBoxApplicationNameSubscription = new System.Windows.Forms.TextBox();
+            this.buttonDELETENotification = new System.Windows.Forms.Button();
+            this.textBoxContainerNameNotification = new System.Windows.Forms.TextBox();
+            this.textBoxApplicationNameNotification = new System.Windows.Forms.TextBox();
             this.label13 = new System.Windows.Forms.Label();
             this.label12 = new System.Windows.Forms.Label();
             this.tabControl1.SuspendLayout();
@@ -121,7 +121,7 @@ namespace TestAplication
             this.tabPage1.Controls.Add(this.buttonGetAllApplications);
             this.tabPage1.Location = new System.Drawing.Point(4, 22);
             this.tabPage1.Name = "tabPage1";
-            this.tabPage1.Padding = new System.Windows.Forms.Padding(3, 3, 3, 3);
+            this.tabPage1.Padding = new System.Windows.Forms.Padding(3);
             this.tabPage1.Size = new System.Drawing.Size(791, 422);
             this.tabPage1.TabIndex = 0;
             this.tabPage1.Text = "Application";
@@ -261,7 +261,7 @@ namespace TestAplication
             this.tabPage2.Controls.Add(this.buttonGetAllContainers);
             this.tabPage2.Location = new System.Drawing.Point(4, 22);
             this.tabPage2.Name = "tabPage2";
-            this.tabPage2.Padding = new System.Windows.Forms.Padding(3, 3, 3, 3);
+            this.tabPage2.Padding = new System.Windows.Forms.Padding(3);
             this.tabPage2.Size = new System.Drawing.Size(791, 422);
             this.tabPage2.TabIndex = 1;
             this.tabPage2.Text = "Container";
@@ -405,69 +405,69 @@ namespace TestAplication
             // 
             // tabPage3
             // 
-            this.tabPage3.Controls.Add(this.buttonDELETEData);
-            this.tabPage3.Controls.Add(this.textBoxDataID);
+            this.tabPage3.Controls.Add(this.buttonDELETERecord);
+            this.tabPage3.Controls.Add(this.textBoxRecordID);
             this.tabPage3.Controls.Add(this.label11);
-            this.tabPage3.Controls.Add(this.buttonPOSTData);
-            this.tabPage3.Controls.Add(this.richTextBoxDataContent);
+            this.tabPage3.Controls.Add(this.buttonPOSTRecord);
+            this.tabPage3.Controls.Add(this.richTextBoxRecordContent);
             this.tabPage3.Controls.Add(this.label10);
-            this.tabPage3.Controls.Add(this.textBoxContainerNameData);
+            this.tabPage3.Controls.Add(this.textBoxContainerNameRecord);
             this.tabPage3.Controls.Add(this.label9);
-            this.tabPage3.Controls.Add(this.textBoxApplicationNameData);
+            this.tabPage3.Controls.Add(this.textBoxApplicationNameRecord);
             this.tabPage3.Controls.Add(this.label8);
             this.tabPage3.Location = new System.Drawing.Point(4, 22);
             this.tabPage3.Name = "tabPage3";
-            this.tabPage3.Padding = new System.Windows.Forms.Padding(3, 3, 3, 3);
+            this.tabPage3.Padding = new System.Windows.Forms.Padding(3);
             this.tabPage3.Size = new System.Drawing.Size(791, 422);
             this.tabPage3.TabIndex = 2;
-            this.tabPage3.Text = "Data";
+            this.tabPage3.Text = "Record";
             this.tabPage3.UseVisualStyleBackColor = true;
             // 
-            // buttonDELETEData
+            // buttonDELETERecord
             // 
-            this.buttonDELETEData.Location = new System.Drawing.Point(560, 19);
-            this.buttonDELETEData.Name = "buttonDELETEData";
-            this.buttonDELETEData.Size = new System.Drawing.Size(124, 22);
-            this.buttonDELETEData.TabIndex = 29;
-            this.buttonDELETEData.Text = "DEL (Delete)";
-            this.buttonDELETEData.UseVisualStyleBackColor = true;
-            this.buttonDELETEData.Click += new System.EventHandler(this.buttonDELETEData_Click);
+            this.buttonDELETERecord.Location = new System.Drawing.Point(560, 19);
+            this.buttonDELETERecord.Name = "buttonDELETERecord";
+            this.buttonDELETERecord.Size = new System.Drawing.Size(124, 22);
+            this.buttonDELETERecord.TabIndex = 29;
+            this.buttonDELETERecord.Text = "DEL (Delete)";
+            this.buttonDELETERecord.UseVisualStyleBackColor = true;
+            this.buttonDELETERecord.Click += new System.EventHandler(this.buttonDELETERecord_Click);
             // 
-            // textBoxDataID
+            // textBoxRecordID
             // 
-            this.textBoxDataID.Location = new System.Drawing.Point(443, 19);
-            this.textBoxDataID.Name = "textBoxDataID";
-            this.textBoxDataID.Size = new System.Drawing.Size(100, 20);
-            this.textBoxDataID.TabIndex = 28;
+            this.textBoxRecordID.Location = new System.Drawing.Point(443, 19);
+            this.textBoxRecordID.Name = "textBoxRecordID";
+            this.textBoxRecordID.Size = new System.Drawing.Size(100, 20);
+            this.textBoxRecordID.TabIndex = 28;
             // 
             // label11
             // 
             this.label11.AutoSize = true;
             this.label11.Location = new System.Drawing.Point(390, 22);
             this.label11.Name = "label11";
-            this.label11.Size = new System.Drawing.Size(47, 13);
+            this.label11.Size = new System.Drawing.Size(59, 13);
             this.label11.TabIndex = 27;
-            this.label11.Text = "Data ID:";
+            this.label11.Text = "Record ID:";
             this.label11.UseMnemonic = false;
             // 
-            // buttonPOSTData
+            // buttonPOSTRecord
             // 
-            this.buttonPOSTData.Location = new System.Drawing.Point(17, 185);
-            this.buttonPOSTData.Name = "buttonPOSTData";
-            this.buttonPOSTData.Size = new System.Drawing.Size(124, 22);
-            this.buttonPOSTData.TabIndex = 26;
-            this.buttonPOSTData.Text = "POST (Create)";
-            this.buttonPOSTData.UseVisualStyleBackColor = true;
-            this.buttonPOSTData.Click += new System.EventHandler(this.buttonPOSTData_Click);
+            this.buttonPOSTRecord.Location = new System.Drawing.Point(17, 185);
+            this.buttonPOSTRecord.Name = "buttonPOSTRecord";
+            this.buttonPOSTRecord.Size = new System.Drawing.Size(124, 22);
+            this.buttonPOSTRecord.TabIndex = 26;
+            this.buttonPOSTRecord.Text = "POST (Create)";
+            this.buttonPOSTRecord.UseVisualStyleBackColor = true;
+            this.buttonPOSTRecord.Click += new System.EventHandler(this.buttonPOSTRecord_Click);
             // 
-            // richTextBoxDataContent
+            // richTextBoxRecordContent
             // 
-            this.richTextBoxDataContent.BackColor = System.Drawing.SystemColors.MenuBar;
-            this.richTextBoxDataContent.Location = new System.Drawing.Point(17, 111);
-            this.richTextBoxDataContent.Name = "richTextBoxDataContent";
-            this.richTextBoxDataContent.Size = new System.Drawing.Size(282, 68);
-            this.richTextBoxDataContent.TabIndex = 25;
-            this.richTextBoxDataContent.Text = "";
+            this.richTextBoxRecordContent.BackColor = System.Drawing.SystemColors.MenuBar;
+            this.richTextBoxRecordContent.Location = new System.Drawing.Point(17, 111);
+            this.richTextBoxRecordContent.Name = "richTextBoxRecordContent";
+            this.richTextBoxRecordContent.Size = new System.Drawing.Size(282, 68);
+            this.richTextBoxRecordContent.TabIndex = 25;
+            this.richTextBoxRecordContent.Text = "";
             // 
             // label10
             // 
@@ -479,12 +479,12 @@ namespace TestAplication
             this.label10.Text = "Content:";
             this.label10.UseMnemonic = false;
             // 
-            // textBoxContainerNameData
+            // textBoxContainerNameRecord
             // 
-            this.textBoxContainerNameData.Location = new System.Drawing.Point(113, 47);
-            this.textBoxContainerNameData.Name = "textBoxContainerNameData";
-            this.textBoxContainerNameData.Size = new System.Drawing.Size(100, 20);
-            this.textBoxContainerNameData.TabIndex = 23;
+            this.textBoxContainerNameRecord.Location = new System.Drawing.Point(113, 47);
+            this.textBoxContainerNameRecord.Name = "textBoxContainerNameRecord";
+            this.textBoxContainerNameRecord.Size = new System.Drawing.Size(100, 20);
+            this.textBoxContainerNameRecord.TabIndex = 23;
             // 
             // label9
             // 
@@ -496,12 +496,12 @@ namespace TestAplication
             this.label9.Text = "Container Name:";
             this.label9.UseMnemonic = false;
             // 
-            // textBoxApplicationNameData
+            // textBoxApplicationNameRecord
             // 
-            this.textBoxApplicationNameData.Location = new System.Drawing.Point(113, 17);
-            this.textBoxApplicationNameData.Name = "textBoxApplicationNameData";
-            this.textBoxApplicationNameData.Size = new System.Drawing.Size(100, 20);
-            this.textBoxApplicationNameData.TabIndex = 21;
+            this.textBoxApplicationNameRecord.Location = new System.Drawing.Point(113, 17);
+            this.textBoxApplicationNameRecord.Name = "textBoxApplicationNameRecord";
+            this.textBoxApplicationNameRecord.Size = new System.Drawing.Size(100, 20);
+            this.textBoxApplicationNameRecord.TabIndex = 21;
             // 
             // label8
             // 
@@ -515,35 +515,35 @@ namespace TestAplication
             // 
             // tabPage4
             // 
-            this.tabPage4.Controls.Add(this.buttonPOSTSubscription);
+            this.tabPage4.Controls.Add(this.buttonPOSTNotification);
             this.tabPage4.Controls.Add(this.textBoxEndPoint);
             this.tabPage4.Controls.Add(this.label17);
-            this.tabPage4.Controls.Add(this.comboBoxSubscriptionEvents);
+            this.tabPage4.Controls.Add(this.comboBoxNotificationEvents);
             this.tabPage4.Controls.Add(this.label15);
-            this.tabPage4.Controls.Add(this.textBoxSubscriptionNamePOST);
+            this.tabPage4.Controls.Add(this.textBoxNotificationNamePOST);
             this.tabPage4.Controls.Add(this.label14);
-            this.tabPage4.Controls.Add(this.buttonDELETESubscription);
-            this.tabPage4.Controls.Add(this.textBoxContainerNameSubscription);
-            this.tabPage4.Controls.Add(this.textBoxApplicationNameSubscription);
+            this.tabPage4.Controls.Add(this.buttonDELETENotification);
+            this.tabPage4.Controls.Add(this.textBoxContainerNameNotification);
+            this.tabPage4.Controls.Add(this.textBoxApplicationNameNotification);
             this.tabPage4.Controls.Add(this.label13);
             this.tabPage4.Controls.Add(this.label12);
             this.tabPage4.Location = new System.Drawing.Point(4, 22);
             this.tabPage4.Name = "tabPage4";
-            this.tabPage4.Padding = new System.Windows.Forms.Padding(3, 3, 3, 3);
+            this.tabPage4.Padding = new System.Windows.Forms.Padding(3);
             this.tabPage4.Size = new System.Drawing.Size(791, 422);
             this.tabPage4.TabIndex = 3;
-            this.tabPage4.Text = "Subscriptions";
+            this.tabPage4.Text = "Notifications";
             this.tabPage4.UseVisualStyleBackColor = true;
             // 
-            // buttonPOSTSubscription
+            // buttonPOSTNotification
             // 
-            this.buttonPOSTSubscription.Location = new System.Drawing.Point(153, 188);
-            this.buttonPOSTSubscription.Name = "buttonPOSTSubscription";
-            this.buttonPOSTSubscription.Size = new System.Drawing.Size(124, 22);
-            this.buttonPOSTSubscription.TabIndex = 41;
-            this.buttonPOSTSubscription.Text = "POST (Create)";
-            this.buttonPOSTSubscription.UseVisualStyleBackColor = true;
-            this.buttonPOSTSubscription.Click += new System.EventHandler(this.buttonPOSTSubscription_Click);
+            this.buttonPOSTNotification.Location = new System.Drawing.Point(153, 188);
+            this.buttonPOSTNotification.Name = "buttonPOSTNotification";
+            this.buttonPOSTNotification.Size = new System.Drawing.Size(124, 22);
+            this.buttonPOSTNotification.TabIndex = 41;
+            this.buttonPOSTNotification.Text = "POST (Create)";
+            this.buttonPOSTNotification.UseVisualStyleBackColor = true;
+            this.buttonPOSTNotification.Click += new System.EventHandler(this.buttonPOSTNotification_Click);
             // 
             // textBoxEndPoint
             // 
@@ -557,73 +557,73 @@ namespace TestAplication
             this.label17.AutoSize = true;
             this.label17.Location = new System.Drawing.Point(21, 151);
             this.label17.Name = "label17";
-            this.label17.Size = new System.Drawing.Size(114, 13);
+            this.label17.Size = new System.Drawing.Size(109, 13);
             this.label17.TabIndex = 39;
-            this.label17.Text = "Subscription EndPoint:";
+            this.label17.Text = "Notification EndPoint:";
             this.label17.UseMnemonic = false;
             // 
-            // comboBoxSubscriptionEvents
+            // comboBoxNotificationEvents
             // 
-            this.comboBoxSubscriptionEvents.FormattingEnabled = true;
-            this.comboBoxSubscriptionEvents.Items.AddRange(new object[] {
+            this.comboBoxNotificationEvents.FormattingEnabled = true;
+            this.comboBoxNotificationEvents.Items.AddRange(new object[] {
             "creation",
             "deletion",
             "creation and deletion"});
-            this.comboBoxSubscriptionEvents.Location = new System.Drawing.Point(138, 121);
-            this.comboBoxSubscriptionEvents.Name = "comboBoxSubscriptionEvents";
-            this.comboBoxSubscriptionEvents.Size = new System.Drawing.Size(121, 21);
-            this.comboBoxSubscriptionEvents.TabIndex = 38;
+            this.comboBoxNotificationEvents.Location = new System.Drawing.Point(138, 121);
+            this.comboBoxNotificationEvents.Name = "comboBoxNotificationEvents";
+            this.comboBoxNotificationEvents.Size = new System.Drawing.Size(121, 21);
+            this.comboBoxNotificationEvents.TabIndex = 38;
             // 
             // label15
             // 
             this.label15.AutoSize = true;
             this.label15.Location = new System.Drawing.Point(21, 124);
             this.label15.Name = "label15";
-            this.label15.Size = new System.Drawing.Size(99, 13);
+            this.label15.Size = new System.Drawing.Size(94, 13);
             this.label15.TabIndex = 37;
-            this.label15.Text = "Subscription Event:";
+            this.label15.Text = "Notification Event:";
             this.label15.UseMnemonic = false;
             // 
-            // textBoxSubscriptionNamePOST
+            // textBoxNotificationNamePOST
             // 
-            this.textBoxSubscriptionNamePOST.Location = new System.Drawing.Point(138, 91);
-            this.textBoxSubscriptionNamePOST.Name = "textBoxSubscriptionNamePOST";
-            this.textBoxSubscriptionNamePOST.Size = new System.Drawing.Size(121, 20);
-            this.textBoxSubscriptionNamePOST.TabIndex = 36;
+            this.textBoxNotificationNamePOST.Location = new System.Drawing.Point(138, 91);
+            this.textBoxNotificationNamePOST.Name = "textBoxNotificationNamePOST";
+            this.textBoxNotificationNamePOST.Size = new System.Drawing.Size(121, 20);
+            this.textBoxNotificationNamePOST.TabIndex = 36;
             // 
             // label14
             // 
             this.label14.AutoSize = true;
             this.label14.Location = new System.Drawing.Point(21, 94);
             this.label14.Name = "label14";
-            this.label14.Size = new System.Drawing.Size(99, 13);
+            this.label14.Size = new System.Drawing.Size(94, 13);
             this.label14.TabIndex = 35;
-            this.label14.Text = "Subscription Name:";
+            this.label14.Text = "Notification Name:";
             this.label14.UseMnemonic = false;
             // 
-            // buttonDELETESubscription
+            // buttonDELETENotification
             // 
-            this.buttonDELETESubscription.Location = new System.Drawing.Point(23, 188);
-            this.buttonDELETESubscription.Name = "buttonDELETESubscription";
-            this.buttonDELETESubscription.Size = new System.Drawing.Size(124, 22);
-            this.buttonDELETESubscription.TabIndex = 34;
-            this.buttonDELETESubscription.Text = "DEL (Delete)";
-            this.buttonDELETESubscription.UseVisualStyleBackColor = true;
-            this.buttonDELETESubscription.Click += new System.EventHandler(this.buttonDELETESubscription_Click);
+            this.buttonDELETENotification.Location = new System.Drawing.Point(23, 188);
+            this.buttonDELETENotification.Name = "buttonDELETENotification";
+            this.buttonDELETENotification.Size = new System.Drawing.Size(124, 22);
+            this.buttonDELETENotification.TabIndex = 34;
+            this.buttonDELETENotification.Text = "DEL (Delete)";
+            this.buttonDELETENotification.UseVisualStyleBackColor = true;
+            this.buttonDELETENotification.Click += new System.EventHandler(this.buttonDELETENotification_Click);
             // 
-            // textBoxContainerNameSubscription
+            // textBoxContainerNameNotification
             // 
-            this.textBoxContainerNameSubscription.Location = new System.Drawing.Point(138, 48);
-            this.textBoxContainerNameSubscription.Name = "textBoxContainerNameSubscription";
-            this.textBoxContainerNameSubscription.Size = new System.Drawing.Size(121, 20);
-            this.textBoxContainerNameSubscription.TabIndex = 33;
+            this.textBoxContainerNameNotification.Location = new System.Drawing.Point(138, 48);
+            this.textBoxContainerNameNotification.Name = "textBoxContainerNameNotification";
+            this.textBoxContainerNameNotification.Size = new System.Drawing.Size(121, 20);
+            this.textBoxContainerNameNotification.TabIndex = 33;
             // 
-            // textBoxApplicationNameSubscription
+            // textBoxApplicationNameNotification
             // 
-            this.textBoxApplicationNameSubscription.Location = new System.Drawing.Point(138, 22);
-            this.textBoxApplicationNameSubscription.Name = "textBoxApplicationNameSubscription";
-            this.textBoxApplicationNameSubscription.Size = new System.Drawing.Size(121, 20);
-            this.textBoxApplicationNameSubscription.TabIndex = 32;
+            this.textBoxApplicationNameNotification.Location = new System.Drawing.Point(138, 22);
+            this.textBoxApplicationNameNotification.Name = "textBoxApplicationNameNotification";
+            this.textBoxApplicationNameNotification.Size = new System.Drawing.Size(121, 20);
+            this.textBoxApplicationNameNotification.TabIndex = 32;
             // 
             // label13
             // 
@@ -712,26 +712,26 @@ namespace TestAplication
         private System.Windows.Forms.RichTextBox richTextBoxSpecificContainer;
         private System.Windows.Forms.Button buttonGetContainer;
         private System.Windows.Forms.Button buttonGetAllContainers;
-        private System.Windows.Forms.Button buttonDELETEData;
-        private System.Windows.Forms.TextBox textBoxDataID;
+        private System.Windows.Forms.Button buttonDELETERecord;
+        private System.Windows.Forms.TextBox textBoxRecordID;
         private System.Windows.Forms.Label label11;
-        private System.Windows.Forms.Button buttonPOSTData;
-        private System.Windows.Forms.RichTextBox richTextBoxDataContent;
+        private System.Windows.Forms.Button buttonPOSTRecord;
+        private System.Windows.Forms.RichTextBox richTextBoxRecordContent;
         private System.Windows.Forms.Label label10;
-        private System.Windows.Forms.TextBox textBoxContainerNameData;
+        private System.Windows.Forms.TextBox textBoxContainerNameRecord;
         private System.Windows.Forms.Label label9;
-        private System.Windows.Forms.TextBox textBoxApplicationNameData;
+        private System.Windows.Forms.TextBox textBoxApplicationNameRecord;
         private System.Windows.Forms.Label label8;
-        private System.Windows.Forms.Button buttonPOSTSubscription;
+        private System.Windows.Forms.Button buttonPOSTNotification;
         private System.Windows.Forms.TextBox textBoxEndPoint;
         private System.Windows.Forms.Label label17;
-        private System.Windows.Forms.ComboBox comboBoxSubscriptionEvents;
+        private System.Windows.Forms.ComboBox comboBoxNotificationEvents;
         private System.Windows.Forms.Label label15;
-        private System.Windows.Forms.TextBox textBoxSubscriptionNamePOST;
+        private System.Windows.Forms.TextBox textBoxNotificationNamePOST;
         private System.Windows.Forms.Label label14;
-        private System.Windows.Forms.Button buttonDELETESubscription;
-        private System.Windows.Forms.TextBox textBoxContainerNameSubscription;
-        private System.Windows.Forms.TextBox textBoxApplicationNameSubscription;
+        private System.Windows.Forms.Button buttonDELETENotification;
+        private System.Windows.Forms.TextBox textBoxContainerNameNotification;
+        private System.Windows.Forms.TextBox textBoxApplicationNameNotification;
         private System.Windows.Forms.Label label13;
         private System.Windows.Forms.Label label12;
     }

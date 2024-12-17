@@ -279,11 +279,11 @@ namespace Middleware.Controllers
         }
         [Route("api/somiod/{application_name}/{container_name}/record/{record_name}")]
         [HttpGet]
-        public IHttpActionResult GetDataFromContainer(string application_name, string container_name, string record_name)
+        public IHttpActionResult GetRecordFromContainer(string application_name, string container_name, string record_name)
         {
             try
             {
-                Record record = RecordHandler.GetDataByName(application_name, container_name, record_name);
+                Record record = RecordHandler.GetRecordByName(application_name, container_name, record_name);
 
                 if (record == null)
                 {
@@ -379,7 +379,7 @@ namespace Middleware.Controllers
                         {
                             // Updated to handle the case where PostToDatabase returns an ID
                             int idInserted = RecordHandler.PostToDatabase(new Record { Content = recordContent }, application_name, container_name, recordName);
-                            record = RecordHandler.GetDataFromDatabase(application_name, container_name, idInserted);
+                            record = RecordHandler.GetRecordFromDatabase(application_name, container_name, idInserted);
                             RecordHandler.PublishDataToMosquitto(application_name, container_name, record, "creation");
 
                         }

@@ -239,23 +239,23 @@ namespace TestAplication
             }
         }
 
-        private void buttonPOSTData_Click(object sender, EventArgs e)
+        private void buttonPOSTRecord_Click(object sender, EventArgs e)
         {
             // Verifies if Application Name Input is Empty
-            string applicationName = textBoxApplicationNameData.Text;
-            string containerName = textBoxContainerNameData.Text;
-            string dataContent = richTextBoxDataContent.Text;
+            string applicationName = textBoxApplicationNameRecord.Text;
+            string containerName = textBoxContainerNameRecord.Text;
+            string recordContent = richTextBoxRecordContent.Text;
    
-            if (string.IsNullOrEmpty(applicationName) || string.IsNullOrEmpty(containerName) || string.IsNullOrEmpty(dataContent))
+            if (string.IsNullOrEmpty(applicationName) || string.IsNullOrEmpty(containerName) || string.IsNullOrEmpty(recordContent))
             {
-                MessageBox.Show("Please enter both application name,container name and data content");
+                MessageBox.Show("Please enter both application name,container name and record content");
                 return;
             }
             // Makes the Put Request
             string requestURI = "/api/somiod/" + applicationName + "/" + containerName;
             try
             {
-                RequestsHandler.PostData(requestURI, client, dataContent);
+                RequestsHandler.PostRecord(requestURI, client, recordContent);
             }
             catch (Exception ex)
             {
@@ -263,22 +263,22 @@ namespace TestAplication
             }
         }
 
-        private void buttonDELETEData_Click(object sender, EventArgs e)
+        private void buttonDELETERecord_Click(object sender, EventArgs e)
         {
             // Verifies if Application Name Input is Empty
-            string applicationName = textBoxApplicationNameData.Text;
-            string containerName = textBoxContainerNameData.Text;
-            string dataId = textBoxDataID.Text;
+            string applicationName = textBoxApplicationNameRecord.Text;
+            string containerName = textBoxContainerNameRecord.Text;
+            string recordId = textBoxRecordID.Text;
 
-            if (string.IsNullOrEmpty(applicationName) || string.IsNullOrEmpty(containerName) || string.IsNullOrEmpty(dataId))
+            if (string.IsNullOrEmpty(applicationName) || string.IsNullOrEmpty(containerName) || string.IsNullOrEmpty(recordId))
             {
-                MessageBox.Show("Please enter both application name,container name and data content");
+                MessageBox.Show("Please enter both application name,container name and record content");
                 return;
             }
-            string requestURI = "/api/somiod/" + applicationName + "/" + containerName + "/data" + "/" + dataId;
+            string requestURI = "/api/somiod/" + applicationName + "/" + containerName + "/record" + "/" + recordId;
             try
             {
-                RequestsHandler.DeleteData(requestURI, client);
+                RequestsHandler.DeleteRecord(requestURI, client);
             }
             catch (Exception ex)
             {
@@ -288,16 +288,16 @@ namespace TestAplication
 
  
 
-        private void buttonPOSTSubscription_Click(object sender, EventArgs e)
+        private void buttonPOSTNotification_Click(object sender, EventArgs e)
         {
-            string applicationName = textBoxApplicationNameSubscription.Text;
-            string containerName = textBoxContainerNameSubscription.Text;
-            string subName = textBoxSubscriptionNamePOST.Text;
-            string subEvent = comboBoxSubscriptionEvents.SelectedItem.ToString();
-            MessageBox.Show(subEvent);
-            string subEndpoint = textBoxEndPoint.Text;
+            string applicationName = textBoxApplicationNameNotification.Text;
+            string containerName = textBoxContainerNameNotification.Text;
+            string notificationName = textBoxNotificationNamePOST.Text;
+            string notificationEvent = comboBoxNotificationEvents.SelectedItem.ToString();
+            MessageBox.Show(notificationEvent);
+            string notificationEndpoint = textBoxEndPoint.Text;
 
-            if (string.IsNullOrEmpty(applicationName) || string.IsNullOrEmpty(containerName) || string.IsNullOrEmpty(subName) || string.IsNullOrEmpty(subEvent) || string.IsNullOrEmpty(subEndpoint))
+            if (string.IsNullOrEmpty(applicationName) || string.IsNullOrEmpty(containerName) || string.IsNullOrEmpty(notificationName) || string.IsNullOrEmpty(notificationEvent) || string.IsNullOrEmpty(notificationEndpoint))
             {
                 MessageBox.Show("Please fill all the information");
                 return;
@@ -306,7 +306,7 @@ namespace TestAplication
             string requestURI = "/api/somiod/" + applicationName + "/" + containerName;
             try
             {
-                RequestsHandler.PostSubscription(requestURI, client,subName,subEvent, subEndpoint);
+                RequestsHandler.PostNotification(requestURI, client, notificationName, notificationEvent, notificationEndpoint);
             }
             catch (Exception ex)
             {
@@ -314,23 +314,23 @@ namespace TestAplication
             }
         }
 
-        private void buttonDELETESubscription_Click(object sender, EventArgs e)
+        private void buttonDELETENotification_Click(object sender, EventArgs e)
         {
-            string applicationName = textBoxApplicationNameSubscription.Text;
-            string containerName = textBoxContainerNameSubscription.Text;
-            string subName = textBoxSubscriptionNamePOST.Text;
+            string applicationName = textBoxApplicationNameNotification.Text;
+            string containerName = textBoxContainerNameNotification.Text;
+            string notificationName = textBoxNotificationNamePOST.Text;
 
 
-            if (string.IsNullOrEmpty(applicationName) || string.IsNullOrEmpty(containerName) || string.IsNullOrEmpty(subName))
+            if (string.IsNullOrEmpty(applicationName) || string.IsNullOrEmpty(containerName) || string.IsNullOrEmpty(notificationName))
             {
                 MessageBox.Show("Please fill all the information");
                 return;
             }
             // Makes the Delete Request
-            string requestURI = "/api/somiod/" + applicationName + "/" + containerName + "/" + subName;
+            string requestURI = "/api/somiod/" + applicationName + "/" + containerName + "/" + notificationName;
             try
             {
-                RequestsHandler.DeleteSubscription(requestURI, client);
+                RequestsHandler.DeleteNotification(requestURI, client);
             }
             catch (Exception ex)
             {

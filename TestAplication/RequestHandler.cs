@@ -220,21 +220,21 @@ namespace TestAplication
         }
 
 
-        static public void PostData(string requestURI, RestClient client, string dataContent)
+        static public void PostRecord(string requestURI, RestClient client, string recordContent)
         {
             try
             {
                 // Creates the Object Application
-                Middleware.Models.Record data = new Middleware.Models.Record
+                Middleware.Models.Record record = new Middleware.Models.Record
                 {
-                    Content = dataContent,
-                    Res_type = "data"
+                    Content = recordContent,
+                    Res_type = "record"
                 };
 
                 var request = new RestRequest(requestURI, Method.Post);
 
                 // Adds the message body to the response
-                request.AddXmlBody(data);
+                request.AddXmlBody(record);
                 RestResponse response = client.Execute(request);
                 MessageBox.Show(response.Content);
             }
@@ -244,15 +244,15 @@ namespace TestAplication
             }
         }
 
-        static public void PostSubscription(string requestURI, RestClient client, string subscriptionName, string eventName, string endpoint)
+        static public void PostNotification(string requestURI, RestClient client, string notificationName, string eventName, string endpoint)
         {
             try
             {
                 // Creates the Object Application
-                Middleware.Models.Notification subscription = new Middleware.Models.Notification
+                Middleware.Models.Notification notification = new Middleware.Models.Notification
                 {
-                    Name = subscriptionName,
-                    Res_type = "subscription",
+                    Name = notificationName,
+                    Res_type = "notification",
                     Event = eventName,
                     Endpoint = endpoint
                 };
@@ -261,13 +261,13 @@ namespace TestAplication
                 var request = new RestRequest(requestURI, Method.Post);
 
                 // Adds the message body to the response
-                request.AddXmlBody(subscription);
+                request.AddXmlBody(notification);
 
 
                 RestResponse response = client.Execute(request);
                 if (response.StatusCode == System.Net.HttpStatusCode.Created)
                 {
-                    MessageBox.Show("Subscription Created");
+                    MessageBox.Show("Notification Created");
                 }
                 else
                 {
@@ -280,7 +280,7 @@ namespace TestAplication
             }
         }
 
-        static public void DeleteData(string requestUri, RestClient client)
+        static public void DeleteRecord(string requestUri, RestClient client)
         {
             try
             {
@@ -303,7 +303,7 @@ namespace TestAplication
                 throw new Exception(e.Message);
             }
         }
-        static public void DeleteSubscription(string requestUri, RestClient client)
+        static public void DeleteNotification(string requestUri, RestClient client)
         {
             try
             {
