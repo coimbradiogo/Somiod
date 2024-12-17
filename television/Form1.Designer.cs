@@ -47,9 +47,10 @@
             // pictureBox1
             // 
             this.pictureBox1.Image = global::television.Properties.Resources.television_on1;
-            this.pictureBox1.Location = new System.Drawing.Point(448, 12);
+            this.pictureBox1.Location = new System.Drawing.Point(336, 10);
+            this.pictureBox1.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(340, 426);
+            this.pictureBox1.Size = new System.Drawing.Size(255, 346);
             this.pictureBox1.TabIndex = 0;
             this.pictureBox1.TabStop = false;
             // 
@@ -57,9 +58,10 @@
             // 
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.Location = new System.Drawing.Point(12, 42);
+            this.label1.Location = new System.Drawing.Point(9, 34);
+            this.label1.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(162, 20);
+            this.label1.Size = new System.Drawing.Size(139, 17);
             this.label1.TabIndex = 1;
             this.label1.Text = "Application Name:";
             // 
@@ -67,9 +69,10 @@
             // 
             this.label2.AutoSize = true;
             this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label2.Location = new System.Drawing.Point(12, 106);
+            this.label2.Location = new System.Drawing.Point(9, 86);
+            this.label2.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(150, 20);
+            this.label2.Size = new System.Drawing.Size(129, 17);
             this.label2.TabIndex = 2;
             this.label2.Text = "Container Name:";
             // 
@@ -77,9 +80,10 @@
             // 
             this.label3.AutoSize = true;
             this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label3.Location = new System.Drawing.Point(12, 173);
+            this.label3.Location = new System.Drawing.Point(9, 141);
+            this.label3.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(165, 20);
+            this.label3.Size = new System.Drawing.Size(141, 17);
             this.label3.TabIndex = 3;
             this.label3.Text = "Notification Name:";
             // 
@@ -87,9 +91,10 @@
             // 
             this.label4.AutoSize = true;
             this.label4.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label4.Location = new System.Drawing.Point(12, 245);
+            this.label4.Location = new System.Drawing.Point(9, 199);
+            this.label4.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(210, 20);
+            this.label4.Size = new System.Drawing.Size(182, 17);
             this.label4.TabIndex = 4;
             this.label4.Text = "Notification Event Type:";
             // 
@@ -97,38 +102,43 @@
             // 
             this.label5.AutoSize = true;
             this.label5.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label5.Location = new System.Drawing.Point(12, 320);
+            this.label5.Location = new System.Drawing.Point(9, 260);
+            this.label5.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(192, 20);
+            this.label5.Size = new System.Drawing.Size(165, 17);
             this.label5.TabIndex = 5;
             this.label5.Text = "Notification EndPoint:";
             // 
             // textBoxApplicationName
             // 
-            this.textBoxApplicationName.Location = new System.Drawing.Point(237, 40);
+            this.textBoxApplicationName.Location = new System.Drawing.Point(178, 31);
+            this.textBoxApplicationName.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.textBoxApplicationName.Name = "textBoxApplicationName";
-            this.textBoxApplicationName.Size = new System.Drawing.Size(186, 22);
+            this.textBoxApplicationName.Size = new System.Drawing.Size(140, 20);
             this.textBoxApplicationName.TabIndex = 6;
             // 
             // textBoxContainerName
             // 
-            this.textBoxContainerName.Location = new System.Drawing.Point(237, 106);
+            this.textBoxContainerName.Location = new System.Drawing.Point(178, 86);
+            this.textBoxContainerName.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.textBoxContainerName.Name = "textBoxContainerName";
-            this.textBoxContainerName.Size = new System.Drawing.Size(186, 22);
+            this.textBoxContainerName.Size = new System.Drawing.Size(140, 20);
             this.textBoxContainerName.TabIndex = 7;
             // 
             // textBoxNotificationName
             // 
-            this.textBoxNotificationName.Location = new System.Drawing.Point(237, 173);
+            this.textBoxNotificationName.Location = new System.Drawing.Point(178, 141);
+            this.textBoxNotificationName.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.textBoxNotificationName.Name = "textBoxNotificationName";
-            this.textBoxNotificationName.Size = new System.Drawing.Size(186, 22);
+            this.textBoxNotificationName.Size = new System.Drawing.Size(140, 20);
             this.textBoxNotificationName.TabIndex = 8;
             // 
             // textBoxNotificationEndPoint
             // 
-            this.textBoxNotificationEndPoint.Location = new System.Drawing.Point(237, 318);
+            this.textBoxNotificationEndPoint.Location = new System.Drawing.Point(178, 258);
+            this.textBoxNotificationEndPoint.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.textBoxNotificationEndPoint.Name = "textBoxNotificationEndPoint";
-            this.textBoxNotificationEndPoint.Size = new System.Drawing.Size(186, 22);
+            this.textBoxNotificationEndPoint.Size = new System.Drawing.Size(140, 20);
             this.textBoxNotificationEndPoint.TabIndex = 9;
             // 
             // comboBoxEventType
@@ -138,9 +148,10 @@
             "creation",
             "deletion",
             "creation and deletion"});
-            this.comboBoxEventType.Location = new System.Drawing.Point(237, 245);
+            this.comboBoxEventType.Location = new System.Drawing.Point(178, 199);
+            this.comboBoxEventType.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.comboBoxEventType.Name = "comboBoxEventType";
-            this.comboBoxEventType.Size = new System.Drawing.Size(186, 24);
+            this.comboBoxEventType.Size = new System.Drawing.Size(140, 21);
             this.comboBoxEventType.TabIndex = 10;
             // 
             // typeOfOperation
@@ -149,26 +160,28 @@
             this.typeOfOperation.Items.AddRange(new object[] {
             "HTTP",
             "MQTT"});
-            this.typeOfOperation.Location = new System.Drawing.Point(16, 387);
+            this.typeOfOperation.Location = new System.Drawing.Point(12, 314);
+            this.typeOfOperation.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.typeOfOperation.Name = "typeOfOperation";
-            this.typeOfOperation.Size = new System.Drawing.Size(215, 24);
+            this.typeOfOperation.Size = new System.Drawing.Size(162, 21);
             this.typeOfOperation.TabIndex = 11;
             // 
             // button1
             // 
             this.button1.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.button1.Location = new System.Drawing.Point(237, 373);
+            this.button1.Location = new System.Drawing.Point(178, 303);
+            this.button1.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(186, 50);
+            this.button1.Size = new System.Drawing.Size(140, 41);
             this.button1.TabIndex = 12;
             this.button1.Text = "Create";
             this.button1.UseVisualStyleBackColor = true;
             // 
             // Television
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(800, 450);
+            this.ClientSize = new System.Drawing.Size(600, 366);
             this.Controls.Add(this.button1);
             this.Controls.Add(this.typeOfOperation);
             this.Controls.Add(this.comboBoxEventType);
@@ -182,8 +195,10 @@
             this.Controls.Add(this.label2);
             this.Controls.Add(this.label1);
             this.Controls.Add(this.pictureBox1);
+            this.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.Name = "Television";
             this.Text = "Television";
+            this.Load += new System.EventHandler(this.Television_Load);
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();

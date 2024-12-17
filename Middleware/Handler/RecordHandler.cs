@@ -361,7 +361,7 @@ namespace Middleware.Handler
         public static void PublishDataToMosquitto(string application_name, string container_name, Record record, string eventMqt)
         {
             // Create an instance of MqttClient
-            MqttClient mcClient = new MqttClient("127.0.0.1");
+            MqttClient mcClient = new MqttClient("test.mosquitto.org");
 
             // Connect to the MQTT broker
             mcClient.Connect(Guid.NewGuid().ToString());

@@ -27,7 +27,7 @@ namespace television
         Timer httpTimer = null;
         public Television()
         {
-            InitializeComponent();
+            InitializeComponent(); 
         }
 
         private void Television_Load(object sender, EventArgs e)
@@ -67,8 +67,8 @@ namespace television
                 return;
             }
 
-            string subscrptionEndPoint = textBoxNotificationEndPoint.Text;
-            if (subscrptionEndPoint.Equals(""))
+            string notificationEndPoint = textBoxNotificationEndPoint.Text;
+            if (notificationEndPoint.Equals(""))
             {
                 MessageBox.Show("Notification endpoint cannot be empty");
                 return;
@@ -136,7 +136,7 @@ namespace television
                         httpTimer.Dispose();
                     }
                     // If MQTT is selected, connect to Mosquitto
-                    string responseNotification = createNotification(notificationEventType, subscrptionEndPoint, notificationName, containerName, applicationName);
+                    string responseNotification = createNotification(notificationEventType, notificationEndPoint, notificationName, containerName, applicationName);
                     if (!responseNotification.Contains("exists"))
                     {
                         string topic = applicationName + "/" + containerName;
@@ -247,7 +247,7 @@ namespace television
 
             if (!eventMqt.Contains(eventMosquitto))
             {
-                //ignores publish because it's not the type of event that this application subscribed to
+                //ignores publish because it's not the type of event that this application notified to
                 return;
             }
 
@@ -328,7 +328,7 @@ namespace television
             }
         }
 
-        private string createNotification(string notificationEventType, string subscrptionEndPoint, string NotificationName, string containerName, string applicationName)
+        private string createNotification(string notificationEventType, string notificationEndPoint, string NotificationName, string containerName, string applicationName)
         {
             try
             {
@@ -338,7 +338,7 @@ namespace television
                     Name = NotificationName,
                     Res_type = "Notification",
                     Event = notificationEventType,
-                    Endpoint = subscrptionEndPoint
+                    Endpoint = notificationEndPoint
                 };
 
                 // Sends Notification to the server
