@@ -265,28 +265,31 @@ namespace TestAplication
 
         private void buttonDELETERecord_Click(object sender, EventArgs e)
         {
-            // Verifies if Application Name Input is Empty
-            string applicationName = textBoxApplicationNameRecord.Text;
-            string containerName = textBoxContainerNameRecord.Text;
-            string recordId = textBoxRecordID.Text;
+            string applicationName = textBoxApplicationNameRecord.Text.Trim();
+            string containerName = textBoxContainerNameRecord.Text.Trim();
+            string recordId = textBoxRecordID.Text.Trim(); // O ID é inserido aqui
 
             if (string.IsNullOrEmpty(applicationName) || string.IsNullOrEmpty(containerName) || string.IsNullOrEmpty(recordId))
             {
-                MessageBox.Show("Please enter both application name,container name and record content");
+                MessageBox.Show("Please enter the application name, container name, and record ID.");
                 return;
             }
-            string requestURI = "/api/somiod/" + applicationName + "/" + containerName + "/record" + "/" + recordId;
+
+            // Construir a URL DELETE para utilizar o ID
+            string requestURI = $"/api/somiod/{applicationName}/{containerName}/record/{recordId}";
+
             try
             {
                 RequestsHandler.DeleteRecord(requestURI, client);
             }
             catch (Exception ex)
             {
-                throw new Exception(ex.Message);
+                MessageBox.Show($"Error: {ex.Message}");
             }
         }
 
- 
+
+
 
         private void buttonPOSTNotification_Click(object sender, EventArgs e)
         {

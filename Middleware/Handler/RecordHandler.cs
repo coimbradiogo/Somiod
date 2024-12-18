@@ -117,7 +117,7 @@ namespace Middleware.Handler
                                 {
                                     Id = (int)reader["Id"],
                                     Content = (string)reader["content"],
-                                    Creation_dt = (DateTime)reader["creation_dt"],
+                                    Creation_dt = (DateTime)reader["creation_datetime"],
                                     Parent = (int)reader["parent"]
                                 };
                                 return data;
@@ -184,7 +184,7 @@ namespace Middleware.Handler
                                 Id = (int)reader["id"],
                                 Name = (string)reader["name"],
                                 Content = (string)reader["content"],
-                                Creation_dt = (DateTime)reader["creation_dt"],
+                                Creation_dt = (DateTime)reader["creation_datetime"],
                                 Parent = (int)reader["parent"]
                             };
                             return record;
@@ -241,7 +241,7 @@ namespace Middleware.Handler
             }
         }
 
-        public static List<Record> GetAllDataFromContainer(string application_name, string container_name)
+        public static List<Record> GetAllRecordFromContainer(string application_name, string container_name)
         {
             // Creates a list for all record entries
             List<Record> recordList = new List<Record>();
@@ -361,7 +361,8 @@ namespace Middleware.Handler
         public static void PublishDataToMosquitto(string application_name, string container_name, Record record, string eventMqt)
         {
             // Create an instance of MqttClient
-            MqttClient mcClient = new MqttClient("test.mosquitto.org");
+            MqttClient mcClient = new MqttClient("127.0.0.1");
+
 
             // Connect to the MQTT broker
             mcClient.Connect(Guid.NewGuid().ToString());

@@ -321,7 +321,7 @@ namespace Middleware.Controllers
 
             try
             {
-                RecordList = RecordHandler.GetAllDataFromContainer(application_name, container_name);
+                RecordList = RecordHandler.GetAllRecordFromContainer(application_name, container_name);
             }
             catch (Exception ex)
             {
@@ -448,6 +448,7 @@ namespace Middleware.Controllers
 
             return Ok("Deleted");
         }
+
         [Route("api/somiod/{application_name}/{container_name}/{notification_name}")]
         [HttpDelete]
         public IHttpActionResult DeleteNotification(string application_name, string container_name, string notification_name)

@@ -443,11 +443,11 @@ namespace TestAplication
             // label11
             // 
             this.label11.AutoSize = true;
-            this.label11.Location = new System.Drawing.Point(390, 22);
+            this.label11.Location = new System.Drawing.Point(361, 24);
             this.label11.Name = "label11";
-            this.label11.Size = new System.Drawing.Size(59, 13);
+            this.label11.Size = new System.Drawing.Size(76, 13);
             this.label11.TabIndex = 27;
-            this.label11.Text = "Record ID:";
+            this.label11.Text = "Record Name:";
             this.label11.UseMnemonic = false;
             // 
             // buttonPOSTRecord

@@ -224,25 +224,49 @@ namespace TestAplication
         {
             try
             {
-                // Creates the Object Application
+                // Criar o objeto Record com a data correta
                 Middleware.Models.Record record = new Middleware.Models.Record
                 {
+                    Name = "record_" + DateTime.Now.Ticks, // Gera um nome único
                     Content = recordContent,
-                    Res_type = "record"
+                    Res_type = "record",
+                    Creation_dt = DateTime.Now // Mantém como DateTime
                 };
 
-                var request = new RestRequest(requestURI, Method.Post);
+                // Formatar o campo Creation_datetime ao construir o XML
+                string xmlBody = $@"
+        <record>
+            <name>{record.Name}</name>
+            <content>{record.Content}</content>
+            <res_type>{record.Res_type}</res_type>
+            <creation_datetime>{record.Creation_dt.ToString("yyyy-MM-ddTHH:mm:ss")}</creation_datetime>
+        </record>";
 
-                // Adds the message body to the response
-                request.AddXmlBody(record);
+                // Criar a solicitação POST
+                var request = new RestRequest(requestURI, Method.Post);
+                request.AddHeader("Content-Type", "application/xml");
+                request.AddParameter("application/xml", xmlBody, ParameterType.RequestBody);
+
+                // Enviar o pedido
                 RestResponse response = client.Execute(request);
-                MessageBox.Show(response.Content);
+
+                // Verificar a resposta
+                if (response.StatusCode == System.Net.HttpStatusCode.Created)
+                {
+                    MessageBox.Show("Record created successfully!");
+                }
+                else
+                {
+                    MessageBox.Show($"Error: {response.StatusCode} - {response.Content}");
+                }
             }
             catch (Exception e)
             {
-                throw new Exception(e.Message);
+                MessageBox.Show($"Error in PostRecord: {e.Message}");
             }
         }
+
+
 
         static public void PostNotification(string requestURI, RestClient client, string notificationName, string eventName, string endpoint)
         {
@@ -284,25 +308,33 @@ namespace TestAplication
         {
             try
             {
-                // Creates and Executes a Delete request
+                // Criar e executar a solicitação DELETE
                 RestRequest request = new RestRequest(requestUri, Method.Delete);
+                request.AddHeader("Content-Type", "application/xml");
+
+                // Enviar a solicitação
                 RestResponse response = client.Execute(request);
 
-                // Shows Status Code
-                if (response.StatusCode == System.Net.HttpStatusCode.BadRequest)
+                // Verificar o status da resposta
+                if (response.StatusCode == System.Net.HttpStatusCode.OK)
                 {
-                    MessageBox.Show("Resource does not exist");
+                    MessageBox.Show("Record deleted successfully!");
+                }
+                else if (response.StatusCode == System.Net.HttpStatusCode.NotFound)
+                {
+                    MessageBox.Show("Record with the given ID not found. Please check and try again.");
                 }
                 else
                 {
-                    MessageBox.Show("Deleted");
+                    MessageBox.Show($"Failed to delete record: {response.StatusCode} - {response.Content}");
                 }
             }
             catch (Exception e)
             {
-                throw new Exception(e.Message);
+                MessageBox.Show($"Error in DeleteRecord: {e.Message}");
             }
         }
+
         static public void DeleteNotification(string requestUri, RestClient client)
         {
             try
