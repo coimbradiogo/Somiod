@@ -1,8 +1,10 @@
 ﻿using RestSharp;
 using System;
 using System.Net;
+using System.Text;
 using System.Windows.Forms;
 using System.Xml;
+using uPLibrary.Networking.M2Mqtt;
 
 namespace Remote
 {
@@ -20,43 +22,29 @@ namespace Remote
         private void GetApplications()
         {
             appComboBox.Items.Clear();
-    
-            // Creates and Executes a GET request
+
+            // Criar requisição GET para buscar as aplicações
             RestRequest request = new RestRequest("/api/somiod/", Method.Get);
             request.AddHeader("somiod-locate", "application");
             RestResponse response = client.Execute(request);
 
-            if (response.StatusCode != HttpStatusCode.OK)
-            {
-                MessageBox.Show("Could not retrieve applications due to bad request");
-                return;
-            }
-
-            try
+            if (response.StatusCode == HttpStatusCode.OK)
             {
                 XmlDocument xmlDoc = new XmlDocument();
                 xmlDoc.LoadXml(response.Content);
-
-                XmlNamespaceManager ns = new XmlNamespaceManager(xmlDoc.NameTable);
-                ns.AddNamespace("ns", "urn:ipl:somiod:schemas");
-
                 XmlNodeList list = xmlDoc.SelectNodes("/ArrayOfApplication/Application/name");
 
-                if (list == null)
-                {
-                    throw new Exception("Could not retrieve the applications");
-                }
                 foreach (XmlNode item in list)
                 {
                     appComboBox.Items.Add(item.InnerText);
                 }
             }
-            catch (Exception ex)
+            else
             {
-                // Handle the XML parsing exception or any other exception if needed
-                Console.WriteLine($"Error: {ex.Message}");
+                MessageBox.Show($"Error fetching applications: {response.StatusCode}");
             }
         }
+
         private void GetContainersFromApplication()
         {
             containerComboBox.Items.Clear();
@@ -124,47 +112,58 @@ namespace Remote
         {
             try
             {
-            
-
                 if (appComboBox.SelectedItem == null || containerComboBox.SelectedItem == null)
                 {
                     MessageBox.Show("Please select an application and container first");
                     return;
                 }
-                // Creates the Object Application
+
                 Middleware.Models.Record record = new Middleware.Models.Record
                 {
                     Content = "ON",
                     Res_type = "record"
                 };
-                
+
                 string application = appComboBox.SelectedItem.ToString();
                 string container = containerComboBox.SelectedItem.ToString();
-                var request = new RestRequest("/api/somiod/" + application + "/" + container, Method.Post);
 
-                // Adds the message body to the response
+                var request = new RestRequest($"/api/somiod/{application}/{container}", Method.Post);
+                request.AddHeader("Content-Type", "application/xml");
+                request.AddHeader("somiod-locate", "record");
                 request.AddXmlBody(record);
 
                 RestResponse response = client.Execute(request);
+
+                if (response.StatusCode == HttpStatusCode.Created)
+                {
+                    MessageBox.Show("Message 'ON' sent successfully.");
+                }
+                else
+                {
+                    MessageBox.Show($"Error: {response.StatusCode} - {response.Content}");
+                }
             }
-            catch (Exception)
+            catch (Exception ex)
             {
-                throw new Exception("Error Connection to Server");
+                MessageBox.Show($"Error: {ex.Message}");
             }
         }
+
+
+
+
 
         private void offButton_Click(object sender, EventArgs e)
         {
             try
             {
-           
-
                 if (appComboBox.SelectedItem == null || containerComboBox.SelectedItem == null)
                 {
                     MessageBox.Show("Please select an application and container first");
                     return;
                 }
-                // Creates the Object Application
+
+                // Criação do registro
                 Middleware.Models.Record record = new Middleware.Models.Record
                 {
                     Content = "OFF",
@@ -173,17 +172,32 @@ namespace Remote
 
                 string application = appComboBox.SelectedItem.ToString();
                 string container = containerComboBox.SelectedItem.ToString();
-                var request = new RestRequest("/api/somiod/" + application + "/" + container, Method.Post);
 
-                // Adds the message body to the response
+                // Criação do request
+                var request = new RestRequest($"/api/somiod/{application}/{container}", Method.Post);
+                request.AddHeader("Content-Type", "application/xml");
                 request.AddXmlBody(record);
 
                 RestResponse response = client.Execute(request);
+
+                if (response.StatusCode == HttpStatusCode.Created)
+                {
+                    MessageBox.Show($"Message 'OFF' sent to topic '{application}/{container}' on Mosquitto.");
+                }
+                else
+                {
+                    Console.WriteLine($"Error Status: {response.StatusCode}");
+                    Console.WriteLine($"Response Content: {response.Content}");
+
+                    MessageBox.Show($"Error: {response.StatusCode} - {response.Content}");
+                }
             }
-            catch (Exception)
+            catch (Exception ex)
             {
-                throw new Exception("Error Connection to Server");
+                MessageBox.Show($"Error Connection to Server: {ex.Message}");
             }
         }
+
+
     }
 }

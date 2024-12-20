@@ -40,7 +40,7 @@
             this.textBoxNotificationEndPoint = new System.Windows.Forms.TextBox();
             this.comboBoxEventType = new System.Windows.Forms.ComboBox();
             this.typeOfOperation = new System.Windows.Forms.ComboBox();
-            this.button1 = new System.Windows.Forms.Button();
+            this.buttonCreate = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.SuspendLayout();
             // 
@@ -48,7 +48,7 @@
             // 
             this.pictureBox1.Image = global::television.Properties.Resources.television_on1;
             this.pictureBox1.Location = new System.Drawing.Point(336, 10);
-            this.pictureBox1.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.pictureBox1.Margin = new System.Windows.Forms.Padding(2);
             this.pictureBox1.Name = "pictureBox1";
             this.pictureBox1.Size = new System.Drawing.Size(255, 346);
             this.pictureBox1.TabIndex = 0;
@@ -112,7 +112,7 @@
             // textBoxApplicationName
             // 
             this.textBoxApplicationName.Location = new System.Drawing.Point(178, 31);
-            this.textBoxApplicationName.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.textBoxApplicationName.Margin = new System.Windows.Forms.Padding(2);
             this.textBoxApplicationName.Name = "textBoxApplicationName";
             this.textBoxApplicationName.Size = new System.Drawing.Size(140, 20);
             this.textBoxApplicationName.TabIndex = 6;
@@ -120,7 +120,7 @@
             // textBoxContainerName
             // 
             this.textBoxContainerName.Location = new System.Drawing.Point(178, 86);
-            this.textBoxContainerName.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.textBoxContainerName.Margin = new System.Windows.Forms.Padding(2);
             this.textBoxContainerName.Name = "textBoxContainerName";
             this.textBoxContainerName.Size = new System.Drawing.Size(140, 20);
             this.textBoxContainerName.TabIndex = 7;
@@ -128,7 +128,7 @@
             // textBoxNotificationName
             // 
             this.textBoxNotificationName.Location = new System.Drawing.Point(178, 141);
-            this.textBoxNotificationName.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.textBoxNotificationName.Margin = new System.Windows.Forms.Padding(2);
             this.textBoxNotificationName.Name = "textBoxNotificationName";
             this.textBoxNotificationName.Size = new System.Drawing.Size(140, 20);
             this.textBoxNotificationName.TabIndex = 8;
@@ -136,7 +136,7 @@
             // textBoxNotificationEndPoint
             // 
             this.textBoxNotificationEndPoint.Location = new System.Drawing.Point(178, 258);
-            this.textBoxNotificationEndPoint.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.textBoxNotificationEndPoint.Margin = new System.Windows.Forms.Padding(2);
             this.textBoxNotificationEndPoint.Name = "textBoxNotificationEndPoint";
             this.textBoxNotificationEndPoint.Size = new System.Drawing.Size(140, 20);
             this.textBoxNotificationEndPoint.TabIndex = 9;
@@ -149,7 +149,7 @@
             "deletion",
             "creation and deletion"});
             this.comboBoxEventType.Location = new System.Drawing.Point(178, 199);
-            this.comboBoxEventType.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.comboBoxEventType.Margin = new System.Windows.Forms.Padding(2);
             this.comboBoxEventType.Name = "comboBoxEventType";
             this.comboBoxEventType.Size = new System.Drawing.Size(140, 21);
             this.comboBoxEventType.TabIndex = 10;
@@ -161,28 +161,29 @@
             "HTTP",
             "MQTT"});
             this.typeOfOperation.Location = new System.Drawing.Point(12, 314);
-            this.typeOfOperation.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.typeOfOperation.Margin = new System.Windows.Forms.Padding(2);
             this.typeOfOperation.Name = "typeOfOperation";
             this.typeOfOperation.Size = new System.Drawing.Size(162, 21);
             this.typeOfOperation.TabIndex = 11;
             // 
-            // button1
+            // buttonCreate
             // 
-            this.button1.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.button1.Location = new System.Drawing.Point(178, 303);
-            this.button1.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
-            this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(140, 41);
-            this.button1.TabIndex = 12;
-            this.button1.Text = "Create";
-            this.button1.UseVisualStyleBackColor = true;
+            this.buttonCreate.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.buttonCreate.Location = new System.Drawing.Point(178, 303);
+            this.buttonCreate.Margin = new System.Windows.Forms.Padding(2);
+            this.buttonCreate.Name = "buttonCreate";
+            this.buttonCreate.Size = new System.Drawing.Size(140, 41);
+            this.buttonCreate.TabIndex = 12;
+            this.buttonCreate.Text = "Create";
+            this.buttonCreate.UseVisualStyleBackColor = true;
+            this.buttonCreate.Click += new System.EventHandler(this.buttonCreate_Click);
             // 
             // Television
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(600, 366);
-            this.Controls.Add(this.button1);
+            this.Controls.Add(this.buttonCreate);
             this.Controls.Add(this.typeOfOperation);
             this.Controls.Add(this.comboBoxEventType);
             this.Controls.Add(this.textBoxNotificationEndPoint);
@@ -195,7 +196,7 @@
             this.Controls.Add(this.label2);
             this.Controls.Add(this.label1);
             this.Controls.Add(this.pictureBox1);
-            this.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.Margin = new System.Windows.Forms.Padding(2);
             this.Name = "Television";
             this.Text = "Television";
             this.Load += new System.EventHandler(this.Television_Load);
@@ -219,7 +220,7 @@
         private System.Windows.Forms.TextBox textBoxNotificationEndPoint;
         private System.Windows.Forms.ComboBox comboBoxEventType;
         private System.Windows.Forms.ComboBox typeOfOperation;
-        private System.Windows.Forms.Button button1;
+        private System.Windows.Forms.Button buttonCreate;
     }
 }
 

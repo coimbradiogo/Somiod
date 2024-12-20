@@ -345,6 +345,8 @@ namespace Middleware.Controllers
         [HttpPost]
         public IHttpActionResult PostRecordOrNotification(string application_name, string container_name, [FromBody] XElement requestRecord)
         {
+            Console.WriteLine($"Request received: Application = {application_name}, Container = {container_name}");
+            Console.WriteLine($"Request body: {requestRecord}");
             if (requestRecord == null)
             {
                 return BadRequest("Request body is empty");
@@ -377,10 +379,23 @@ namespace Middleware.Controllers
                         Record record;
                         try
                         {
-                            // Updated to handle the case where PostToDatabase returns an ID
                             int idInserted = RecordHandler.PostToDatabase(new Record { Content = recordContent }, application_name, container_name, recordName);
+                            Console.WriteLine($"Record inserted with ID: {idInserted}");
+
                             record = RecordHandler.GetRecordFromDatabase(application_name, container_name, idInserted);
-                            RecordHandler.PublishDataToMosquitto(application_name, container_name, record, "creation");
+
+                            if (record != null)
+                            {
+                                Console.WriteLine("Calling PublishDataToMosquitto...");
+                                RecordHandler.PublishDataToMosquitto(application_name, container_name, record, "creation");
+                                Console.WriteLine("PublishDataToMosquitto called successfully.");
+                            }
+                            else
+                            {
+                                Console.WriteLine("Failed to retrieve record. PublishDataToMosquitto not called.");
+                                return BadRequest("Error retrieving record after insertion.");
+                            }
+
 
                         }
                         catch (Exception ex)
@@ -389,7 +404,7 @@ namespace Middleware.Controllers
                         }
 
 
-                        return Ok($"Record processed successfully. ID: {record.Id}");
+                        return Created(new Uri(Request.RequestUri, $"record/{record.Id}"), record);
                     }
                     break;
 
@@ -412,6 +427,14 @@ namespace Middleware.Controllers
 
                             };
                             NotificationHandler.PostToDatabase(application_name, container_name, notification);
+
+                            // Publicar no Mosquitto após criar a notificação
+                            RecordHandler.PublishDataToMosquitto(application_name, container_name, new Record
+                            {
+                                Content = "Notification Created",
+                                Res_type = "record"
+                            }, "creation");
+
                         }
                         catch (Exception ex)
                         {

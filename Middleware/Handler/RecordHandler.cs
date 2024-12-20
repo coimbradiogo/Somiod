@@ -6,6 +6,7 @@ using System.Net;
 using System.Text;
 using System.Xml;
 using uPLibrary.Networking.M2Mqtt;
+using uPLibrary.Networking.M2Mqtt.Messages;
 
 namespace Middleware.Handler
 {
@@ -13,130 +14,103 @@ namespace Middleware.Handler
     {
         static string connStr = Properties.Settings.Default.connStr;
 
-        public static int PostToDatabase(Record record, string application_name, string container_name,string name)
+        public static int PostToDatabase(Record record, string application_name, string container_name, string name)
         {
             int idInserted = -1;
 
-            // Parse XML content
-            XmlDocument doc = new XmlDocument();
-            doc.LoadXml(record.Content);
-
-            // Establish database connection
-            using (SqlConnection connection = new SqlConnection(connStr))
+            try
             {
-                // Define the SQL insert command
-                string insertCmd = "INSERT INTO Record (name, content, creation_datetime, parent) VALUES (@name, @content, @creation_datetime, @parent)";
+                Console.WriteLine("Starting database insertion...");
 
-                // Create SqlCommand with parameters
-                using (SqlCommand command = new SqlCommand(insertCmd, connection))
+                // Parse XML content
+                XmlDocument doc = new XmlDocument();
+                doc.LoadXml(record.Content);
+
+                using (SqlConnection connection = new SqlConnection(connStr))
                 {
-                    // Extract content from XML
-                    string content = doc.SelectSingleNode("//content").InnerText;
-
-                    // Set parameters for the SQL command
-                    command.Parameters.AddWithValue("@name", name);
-                    command.Parameters.AddWithValue("@content", content);
-                    command.Parameters.AddWithValue("@creation_datetime", DateTime.Now);
-
-                    // Retrieve container from the database
-                    Models.Containers container = ContainerHandler.GetContainerInDatabase(application_name, container_name);
-
-                    if (container == null)
+                    string insertCmd = "INSERT INTO Record (name, content, creation_datetime, parent) VALUES (@name, @content, @creation_datetime, @parent)";
+                    using (SqlCommand command = new SqlCommand(insertCmd, connection))
                     {
-                        throw new Exception($"No container named {container_name} in application {application_name}");
-                    }
+                        string content = doc.SelectSingleNode("//content").InnerText;
+                        command.Parameters.AddWithValue("@name", name);
+                        command.Parameters.AddWithValue("@content", content);
+                        command.Parameters.AddWithValue("@creation_datetime", DateTime.Now);
 
-                    // Add container ID as a parameter
-                    command.Parameters.AddWithValue("@parent", container.Id);
+                        Models.Containers container = ContainerHandler.GetContainerInDatabase(application_name, container_name);
+                        if (container == null)
+                        {
+                            throw new Exception($"No container named {container_name} in application {application_name}");
+                        }
 
-                    try
-                    {
-                        // Open the database connection
+                        command.Parameters.AddWithValue("@parent", container.Id);
                         connection.Open();
 
-                        // Execute the SQL insert command
                         int rowsInserted = command.ExecuteNonQuery();
-
-                        // Check if the insertion was successful
-                        if (rowsInserted != 1)
+                        if (rowsInserted == 1)
                         {
-                            throw new Exception("Error inserting object into the database");
+                            Record newRecord = GetLastInsertedInDatabaseByContainer(container.Id);
+                            if (newRecord != null)
+                            {
+                                idInserted = newRecord.Id;
+                                Console.WriteLine("Record inserted successfully.");
+                            }
                         }
-
-                        // Retrieve the last inserted data record
-                        Record newRecord = GetLastInsertedInDatabaseByContainer(container.Id);
-
-                        // Check if the newly created data record was found
-                        if (newRecord == null)
-                        {
-                            throw new Exception("Can't find newly created data record in the database");
-                        }
-
-                        // Set the ID of the inserted record
-                        idInserted = newRecord.Id;
-                    }
-                    catch (SqlException ex)
-                    {
-                        // Handle SQL exceptions
-                        Console.WriteLine($"Error inserting data into the database: {ex.Message}");
-                        throw new Exception("Error inserting data into the database.", ex);
                     }
                 }
             }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error in PostToDatabase: {ex.Message}");
+            }
 
-            // Return the ID of the inserted record
             return idInserted;
         }
 
+
+
+
         public static Record GetLastInsertedInDatabaseByContainer(int container_id)
         {
-            // Establish database connection
+            Console.WriteLine($"Retrieving last record for container ID: {container_id}");
             using (SqlConnection connection = new SqlConnection(connStr))
             {
-                // Define the SQL select command to retrieve the last inserted data record by container ID
-                string searchNewlyInsertedRecord = "SELECT TOP 1 * FROM Record WHERE Parent = @parent ORDER BY Id DESC";
+                string searchCmd = "SELECT TOP 1 * FROM Record WHERE Parent = @parent ORDER BY Id DESC";
 
-                // Create SqlCommand with parameters
-                using (SqlCommand cmdSelect = new SqlCommand(searchNewlyInsertedRecord, connection))
+                using (SqlCommand cmdSelect = new SqlCommand(searchCmd, connection))
                 {
-                    // Add container ID as a parameter
                     cmdSelect.Parameters.AddWithValue("@parent", container_id);
-
                     try
                     {
                         connection.Open();
-
-                        // Execute the SQL select command
                         using (SqlDataReader reader = cmdSelect.ExecuteReader())
                         {
-                            // Check if the object was found
                             if (reader.Read())
                             {
-                                // Create a new Data object using the data from the database Record
-                                Record data = new Record
+                                Console.WriteLine("Record found in database.");
+                                return new Record
                                 {
                                     Id = (int)reader["Id"],
                                     Content = (string)reader["content"],
                                     Creation_dt = (DateTime)reader["creation_datetime"],
                                     Parent = (int)reader["parent"]
                                 };
-                                return data;
                             }
                             else
                             {
+                                Console.WriteLine("No record found.");
                                 return null;
                             }
                         }
                     }
-                    catch (SqlException ex)
+                    catch (Exception ex)
                     {
-                        // Handle SQL exceptions
-                        Console.WriteLine($"Error retrieving data from the database: {ex.Message}");
-                        throw new Exception("Error retrieving data from the database.", ex);
+                        Console.WriteLine($"Error retrieving last inserted record: {ex.Message}");
+                        return null;
                     }
                 }
             }
         }
+
 
 
 
@@ -360,25 +334,43 @@ namespace Middleware.Handler
 
         public static void PublishDataToMosquitto(string application_name, string container_name, Record record, string eventMqt)
         {
-            // Create an instance of MqttClient
-            MqttClient mcClient = new MqttClient("127.0.0.1");
-
-
-            // Connect to the MQTT broker
-            mcClient.Connect(Guid.NewGuid().ToString());
-
-            if (!mcClient.IsConnected)
+            try
             {
-                Console.WriteLine("Error connecting to message broker");
-                return;
+                Console.WriteLine("Attempting to connect to Mosquitto broker...");
+
+                // Crie o cliente MQTT com o IP correto do broker
+                MqttClient mcClient = new MqttClient("127.0.0.1"); // Altere para o IP correto do Mosquitto (ex.: 192.168.1.2)
+                mcClient.Connect(Guid.NewGuid().ToString()); // Use um GUID como client ID
+
+                if (!mcClient.IsConnected)
+                {
+                    Console.WriteLine("Error: Unable to connect to MQTT broker.");
+                    return;
+                }
+
+                Console.WriteLine("Connected to Mosquitto broker successfully.");
+
+                // Configure o tópico e a mensagem a serem enviados
+                string topic = $"{application_name}/{container_name}";
+                string message = $"{eventMqt};{record.Content}";
+
+                Console.WriteLine($"Publishing message '{message}' to topic '{topic}'...");
+
+                // Publica a mensagem no tópico
+                mcClient.Publish(topic, Encoding.UTF8.GetBytes(message), MqttMsgBase.QOS_LEVEL_AT_MOST_ONCE, false);
+
+                Console.WriteLine("Message published to Mosquitto.");
             }
-
-            // Define the MQTT topic based on application and container names
-            string topic = application_name + "/" + container_name;
-            // Publish the data to the MQTT topic
-            mcClient.Publish(topic, Encoding.UTF8.GetBytes(eventMqt + ";" + record.Content));
-
-       
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error publishing to Mosquitto: {ex.Message}");
+            }
         }
+
+
+
+
+
+
     }
 }

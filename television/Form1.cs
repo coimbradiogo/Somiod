@@ -174,7 +174,7 @@ namespace television
             timer.Interval = 5000; // 5 seconds interval
             timer.Tick += (timerSender, timerEvent) =>
             {
-                string lastData = getLastData(applicationName, containerName);
+                string lastData = getLastRecord(applicationName, containerName);
                 if (lastData != null)
                 {
                     // Check the content and display appropriate message box
@@ -196,71 +196,129 @@ namespace television
             timer.Start();
 
         }
-        private string getLastData(string applicationName, string containerName)
+        private string getLastRecord(string applicationName, string containerName)
         {
-            // Creates and Executes a GET request
-            RestRequest request = new RestRequest("api/somiod/" + applicationName + "/" + containerName, Method.Get);
-            request.AddHeader("somiod-locate", "data");
-            RestResponse response = client.Execute(request);
-
-            // Creates the XDocument
-            XDocument xDoc = XDocument.Parse(response.Content);
-
-            // Extracts the last Data element
-            XElement lastData = xDoc.Descendants("Data").LastOrDefault();
-
-            // Shows Status Code
-            if (response.StatusCode == HttpStatusCode.NotFound)
+            try
             {
-                MessageBox.Show("Resource does not exist");
-                return null;
+                // Criação e execução do GET request
+                RestRequest request = new RestRequest("api/somiod/" + applicationName + "/" + containerName, Method.Get);
+                request.AddHeader("somiod-locate", "record");
+                RestResponse response = client.Execute(request);
+
+                // Verificar se a resposta é válida
+                if (response.StatusCode == HttpStatusCode.NotFound)
+                {
+                    MessageBox.Show("Resource does not exist");
+                    return null;
+                }
+                if (string.IsNullOrWhiteSpace(response.Content))
+                {
+                    MessageBox.Show("No data found in the response.");
+                    return null;
+                }
+
+                try
+                {
+                    // Processar o conteúdo como XML
+                    XDocument xDoc = XDocument.Parse(response.Content);
+                    XElement lastData = xDoc.Descendants("record").LastOrDefault();
+
+                    if (lastData != null)
+                    {
+                        return lastData.Element("content")?.Value;
+                    }
+                    else
+                    {
+                        MessageBox.Show("No record data found.");
+                        return null;
+                    }
+                }
+                catch (System.Xml.XmlException ex)
+                {
+                    MessageBox.Show($"Error parsing XML: {ex.Message}");
+                    return null;
+                }
             }
-
-            if (lastData != null)
+            catch (Exception ex)
             {
-                return lastData.Element("content")?.Value;
-            }
-            else
-            {
-                MessageBox.Show("No data found");
+                MessageBox.Show($"Error connecting to server: {ex.Message}");
                 return null;
             }
         }
 
 
 
+        private void connectToMosquitto(string topic)
+        {
+            try
+            {
+                Console.WriteLine($"Attempting to connect to Mosquitto broker at {endpoint}...");
+                mClient = new MqttClient(endpoint);
+                mClient.Connect(Guid.NewGuid().ToString());
+
+                if (!mClient.IsConnected)
+                {
+                    Console.WriteLine("Failed to connect to Mosquitto broker.");
+                    MessageBox.Show("Failed to connect to Mosquitto broker.");
+                    return;
+                }
+
+                Console.WriteLine("Connected to Mosquitto broker successfully.");
+                mClient.MqttMsgPublishReceived += client_MqttMsgPublishReceived;
+              
+
+                Console.WriteLine($"Subscribing to topic: {topic}");
+                mClient.Subscribe(new string[] { topic }, new byte[] { MqttMsgBase.QOS_LEVEL_EXACTLY_ONCE });
+                Console.WriteLine($"Subscribed to topic: {topic}");
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error connecting to Mosquitto: {ex.Message}");
+                MessageBox.Show($"Error connecting to Mosquitto: {ex.Message}");
+            }
+        }
+
+
         void client_MqttMsgPublishReceived(object sender, MqttMsgPublishEventArgs e)
         {
             string body = Encoding.UTF8.GetString(e.Message);
-
+            Console.WriteLine($"Raw message: {body}");
 
             string[] vars = body.Split(';');
-
             if (vars.Length != 2)
             {
-                MessageBox.Show("Something went wrong with Mosquitto. Please try again later");
+                MessageBox.Show("Malformed message received");
                 return;
             }
 
             string eventMosquitto = vars[0].ToLower();
             string message = vars[1];
 
+            Console.WriteLine($"Event: {eventMosquitto}, Message: {message}");
+
             if (!eventMqt.Contains(eventMosquitto))
             {
-                //ignores publish because it's not the type of event that this application notified to
+                Console.WriteLine("Ignoring message: Event does not match.");
                 return;
             }
 
-
             if (message.Equals("ON"))
             {
+                Console.WriteLine("Turning television ON.");
                 pictureBox1.Image = Properties.Resources.television_on1;
             }
             else if (message.Equals("OFF"))
             {
+                Console.WriteLine("Turning television OFF.");
                 pictureBox1.Image = Properties.Resources.television_off1;
             }
+            else
+            {
+                Console.WriteLine("Unknown command received.");
+            }
         }
+
+
         private Middleware.Models.Application createApplication(string applicationName)
         {
             try
@@ -328,52 +386,40 @@ namespace television
             }
         }
 
-        private string createNotification(string notificationEventType, string notificationEndPoint, string NotificationName, string containerName, string applicationName)
+        private string createNotification(string notificationEventType, string notificationEndPoint, string notificationName, string containerName, string applicationName)
         {
             try
             {
-                // Creates the Object Notification
                 Middleware.Models.Notification notification = new Middleware.Models.Notification
                 {
-                    Name = NotificationName,
-                    Res_type = "Notification",
+                    Name = notificationName,
+                    Res_type = "notification",
                     Event = notificationEventType,
                     Endpoint = notificationEndPoint
                 };
 
-                // Sends Notification to the server
-                var request = new RestRequest("/api/somiod/" + applicationName + "/" + containerName, Method.Post);
+                var request = new RestRequest($"/api/somiod/{applicationName}/{containerName}", Method.Post);
+                request.AddHeader("Content-Type", "application/xml");
                 request.AddXmlBody(notification);
+
                 RestResponse response = client.Execute(request);
-                return response.Content;
+
+                if (response.StatusCode == HttpStatusCode.Created || response.StatusCode == HttpStatusCode.OK)
+                {
+                    return "Notification created successfully.";
+                }
+                else
+                {
+                    return $"Error creating notification: {response.StatusCode} - {response.Content}";
+                }
             }
-            catch
+            catch (Exception ex)
             {
-                throw new Exception("Could not create Notification");
+                Console.WriteLine($"Exception: {ex.Message}");
+                return "Could not create notification.";
             }
         }
 
-        private void connectToMosquitto(string topic)
-        {
-            try
-            {
-                mClient = new MqttClient(endpoint);
-                mClient.Connect(Guid.NewGuid().ToString());
-                if (!mClient.IsConnected)
-                {
-                    Console.WriteLine("Error connecting to message broker.");
-                    return;
-                }
-                mClient.MqttMsgPublishReceived += client_MqttMsgPublishReceived;
-                byte[] qosLevels = { MqttMsgBase.QOS_LEVEL_EXACTLY_ONCE, MqttMsgBase.QOS_LEVEL_EXACTLY_ONCE }; //QoS – depends on the topics number
-                                                                                                               // mClient.Subscribe(container, qosLevels)
-                mClient.Subscribe(new string[] { topic }, new byte[] { MqttMsgBase.QOS_LEVEL_EXACTLY_ONCE });
-            }
-            catch (Exception)
-            {
-                throw new Exception("Could not connect to the server");
-            }
-        }
         static public XDocument GetObject(string requestUri, RestClient client, string res_type)
         {
             try
