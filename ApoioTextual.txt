@@ -1,0 +1,101 @@
+--- Projeto: Middleware ---
+
+- ApplicationHandler.cs -
+Propósito: Gerencia operações relacionadas a aplicações no banco de dados, como criação, leitura, atualização e exclusão (CRUD).
+Detalhes:
+Fornece métodos para buscar todas as aplicações, criar uma nova, atualizar uma existente e deletar uma aplicação.
+Lida com relacionamentos entre aplicações e containers.
+
+- ContainerHandler.cs -
+Propósito: Gerencia operações relacionadas a containers no banco de dados.
+Detalhes:
+CRUD para containers.
+Manipula associações entre containers e registros.
+Inclui métodos para buscar todos os containers de uma aplicação e excluir registros relacionados ao deletar containers.
+
+- NotificationHandler.cs -
+Propósito: Gerencia operações relacionadas a notificações no banco de dados.
+Detalhes:
+Criação, busca e exclusão de notificações.
+Associa notificações a containers e define eventos para "creation" e "deletion".
+
+- RecordHandler.cs -
+Propósito: Gerencia operações relacionadas a registros no banco de dados.
+Detalhes:
+CRUD para registros.
+Permite publicar registros em um broker Mosquitto via MQTT.
+Inclui métodos para buscar o último registro inserido ou todos os registros de um container.
+
+- Application.cs -
+Propósito: Representa o modelo de uma aplicação no sistema.
+Detalhes:
+Inclui atributos como Id, Name, Creation_dt e Res_type.
+
+- Containers.cs -
+Propósito: Representa o modelo de um container no sistema.
+Detalhes:
+Inclui atributos como Id, Name, Res_type, Parent e Record.
+
+- Notification.cs -
+Propósito: Representa o modelo de uma notificação no sistema.
+Detalhes:
+Inclui atributos como Id, Name, Event, Endpoint, Res_type e Enabled.
+
+- Record.cs -
+Propósito: Representa o modelo de um registro no sistema.
+Detalhes:
+Inclui atributos como Id, Name, Content, Creation_dt, Parent e Res_type.
+
+
+--- Projeto: Remote ---
+
+- Form1.cs -
+Propósito: Interface gráfica (GUI) para interagir com o servidor principal via REST e com o broker Mosquitto.
+Detalhes:
+Permite listar aplicações e containers.
+Envia mensagens "ON" e "OFF" para containers usando REST ou MQTT.
+Inclui eventos para atualizar listas ao selecionar aplicações ou containers.
+
+- Program.cs -
+Propósito: Define o ponto de entrada do projeto Remote.
+Detalhes:
+Inicializa o formulário principal Form1.
+
+--- Projeto: Television ---
+
+- Form1.cs -
+Propósito: Interface gráfica para exibir o status de uma televisão (ON/OFF) com base em eventos recebidos via HTTP ou MQTT.
+Detalhes:
+Conecta-se ao broker Mosquitto para receber mensagens em um tópico específico.
+Usa eventos HTTP para buscar o último registro de um container periodicamente.
+Atualiza uma imagem para indicar o estado atual da televisão.
+
+- Program.cs -
+Propósito: Define o ponto de entrada do projeto Television.
+Detalhes:
+Inicializa o formulário principal Television.
+
+
+--- Projeto: TestApplication ---
+
+- Form1.cs -
+Propósito: Interface gráfica para gerenciar aplicações e containers no servidor principal.
+Detalhes:
+Permite criar, atualizar, deletar e listar aplicações e containers.
+Usa a biblioteca RestSharp para enviar requisições REST.
+
+- Program.cs -
+Propósito: Define o ponto de entrada do projeto TestApplication.
+Detalhes:
+Inicializa o formulário principal Form1.
+
+- RequestHandler.cs -
+Propósito: Centraliza operações REST usadas no projeto TestApplication.
+Detalhes:
+Fornece métodos para criar, atualizar, deletar e buscar aplicações, containers, registros e notificações no servidor.
+
+----------------
+Resumo Geral:
+O projeto principal gerencia operações REST e banco de dados para aplicações, containers, registros e notificações.
+Os projetos filhos (Remote, Television e TestApplication) fornecem interfaces gráficas para interagir com o servidor principal e
+o broker Mosquitto, oferecendo funcionalidades específicas como controle de status da TV ou gerenciamento de recursos.

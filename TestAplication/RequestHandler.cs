@@ -9,13 +9,14 @@ namespace TestAplication
     internal class RequestsHandler
     {
 
-        
 
+        // Método para obter um recurso do servidor como XDocument
         static public XDocument GetObject(string requestUri, RestClient client,string res_type)
         {
             try
             {
                 // Creates and Executes a GET request
+                // Cria uma requisição GET com cabeçalho personalizado
                 RestRequest request = new RestRequest(requestUri, Method.Get);
                 request.AddHeader("somiod-locate", res_type);
                 RestResponse response = client.Execute(request);
@@ -31,15 +32,18 @@ namespace TestAplication
                 }
 
                 MessageBox.Show(response.StatusCode.ToString());
+                // Retorna o conteúdo como XDocument
                 return xDoc;
             }
             catch (Exception)
             {
+                // Exibe mensagem de erro caso o recurso não exista
                 MessageBox.Show( res_type +  " does not exist");
                 return null;
             }
         }
 
+        // Método para excluir uma aplicação
         static public void DeleteApplication(string requestUri, RestClient client)
         {
             try
@@ -63,6 +67,7 @@ namespace TestAplication
          
         }
 
+        // Método para criar uma aplicação
         static public void PostApplication(string requestUri, RestClient client, string applicationName)
         {
             try
@@ -95,6 +100,7 @@ namespace TestAplication
             }
         }
 
+        // Método para atualizar uma aplicação existente
         static public void PutAplication(string requestUri, RestClient client, string newApplicationName)
         {
             try
@@ -130,7 +136,8 @@ namespace TestAplication
         }
 
 
-  
+
+        // Método para criar um container
         static public void PostContainer(string requestURI, RestClient client, string ContainerName)
         {
             try
@@ -163,6 +170,7 @@ namespace TestAplication
             }
         }
 
+        // Método para atualizar um container existente
         static public void PutContainer(string requestURI, RestClient client, string newContainerName)
         {
             try
@@ -195,6 +203,8 @@ namespace TestAplication
                 throw new Exception(e.Message);
             }
         }
+
+        // Método para excluir um container
         static public void DeleteContainer(string requestUri, RestClient client)
         {
             try
@@ -220,6 +230,7 @@ namespace TestAplication
         }
 
 
+        // Método para criar um registro
         static public void PostRecord(string requestURI, RestClient client, string recordContent)
         {
             try
@@ -267,7 +278,7 @@ namespace TestAplication
         }
 
 
-
+        // Método para criar uma notificação
         static public void PostNotification(string requestURI, RestClient client, string notificationName, string eventName, string endpoint)
         {
             try
@@ -304,6 +315,7 @@ namespace TestAplication
             }
         }
 
+        // Método para excluir um registro
         static public void DeleteRecord(string requestUri, RestClient client)
         {
             try
@@ -335,6 +347,7 @@ namespace TestAplication
             }
         }
 
+        // Método para excluir uma notificação
         static public void DeleteNotification(string requestUri, RestClient client)
         {
             try

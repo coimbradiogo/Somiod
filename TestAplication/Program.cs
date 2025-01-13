@@ -14,8 +14,11 @@ namespace TestAplication
         [STAThread]
         static void Main()
         {
+            // Ativa estilos visuais para os controles da aplicação.
             Application.EnableVisualStyles();
+            // Define o comportamento de renderização de texto como padrão.
             Application.SetCompatibleTextRenderingDefault(false);
+            // Inicia o formulário principal da aplicação.
             Application.Run(new Form1());
         }
     }

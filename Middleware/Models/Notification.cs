@@ -4,6 +4,8 @@ using System.Linq;
 using System.Web;
 using System.Xml.Serialization;
 
+// Modela notificações configuráveis dentro de containers
+
 namespace Middleware.Models
 {
     [XmlRoot("notification")]

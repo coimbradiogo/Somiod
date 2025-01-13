@@ -12,6 +12,8 @@ namespace Middleware.Handler
     public class ContainerHandler
     {
         static string connectionString = Properties.Settings.Default.connStr;
+
+        // Método para buscar um container específico pelo nome
         public static Containers GetContainerInDatabase(string application_name, string container_name)
         {
             // Get Application from DB 
@@ -50,6 +52,7 @@ namespace Middleware.Handler
                             };
 
                             // List to store Data objects
+                            // Associa registos ao container
                             List<Record> dataArray = new List<Record>();
 
                             // Close the reader for Container
@@ -98,6 +101,7 @@ namespace Middleware.Handler
             }
         }
 
+        // Método para buscar todos os containers associados a uma aplicação
         public static IEnumerable<Containers> GetAllContainers(string application_name)
         {
             using (SqlConnection connection = new SqlConnection(connectionString))
@@ -179,6 +183,7 @@ namespace Middleware.Handler
             }
         }
 
+        // Método para buscar todos os containers associados a uma aplicação parente
         public static IEnumerable<Containers> GetAllContainersByParentIDInDatabase(int application_id)
         {
             using (SqlConnection connection = new SqlConnection(connectionString))
@@ -250,6 +255,8 @@ namespace Middleware.Handler
                 return containers;
             }
         }
+
+        // Método para inserir um novo container no banco de dados
         public static Containers PostToDatabase(Containers mycontainer, string application_name)
         {
             // Attributes to send to the DB
@@ -352,6 +359,8 @@ namespace Middleware.Handler
              return updatedObj;
            
         }
+
+        // Método para deletar um container do banco de dados
         public static void DeleteFromDatabase(string application_name, string container_name)
         {
             Containers container = GetContainerInDatabase(application_name, container_name);

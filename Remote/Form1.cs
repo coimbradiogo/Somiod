@@ -10,30 +10,38 @@ namespace Remote
 {
     public partial class Remote : Form
     {
+        // Define a URI base para comunicação com o servidor principal
         string baseURI = @"https://localhost:44366";
         RestClient client = null;
 
         public Remote()
         {
             InitializeComponent();
+            // Inicializa o cliente RestSharp
             client = new RestClient(baseURI);
         }
 
+        // Método para buscar todas as aplicações disponíveis
         private void GetApplications()
         {
+            // Limpa os itens existentes no ComboBox
             appComboBox.Items.Clear();
 
-            // Criar requisição GET para buscar as aplicações
+            // Cria uma requisição GET para o endpoint de aplicações
             RestRequest request = new RestRequest("/api/somiod/", Method.Get);
+            // Adiciona um cabeçalho personalizado
             request.AddHeader("somiod-locate", "application");
+            // Executa a requisição
             RestResponse response = client.Execute(request);
 
             if (response.StatusCode == HttpStatusCode.OK)
             {
+                // Carrega a resposta como XML
                 XmlDocument xmlDoc = new XmlDocument();
                 xmlDoc.LoadXml(response.Content);
                 XmlNodeList list = xmlDoc.SelectNodes("/ArrayOfApplication/Application/name");
 
+                // Adiciona cada aplicação ao ComboBox
                 foreach (XmlNode item in list)
                 {
                     appComboBox.Items.Add(item.InnerText);
@@ -45,8 +53,10 @@ namespace Remote
             }
         }
 
+        // Método para buscar todos os containers associados a uma aplicação
         private void GetContainersFromApplication()
         {
+            // Limpa os itens existentes no ComboBox
             containerComboBox.Items.Clear();
 
             if (appComboBox.SelectedItem == null)
@@ -55,9 +65,10 @@ namespace Remote
                 return;
             }
 
+            // Obtém a aplicação selecionada
             string applicationSelected = appComboBox.SelectedItem.ToString();
 
-            // Criação da requisição
+            // Cria a requisição GET para containers
             RestRequest request = new RestRequest($"/api/somiod/{applicationSelected}/containers", Method.Get);
             request.AddHeader("somiod-locate", "container");
 
@@ -72,6 +83,7 @@ namespace Remote
 
             try
             {
+                // Carrega a resposta como XML
                 XmlDocument xmlDoc = new XmlDocument();
                 xmlDoc.LoadXml(response.Content);
 
@@ -85,6 +97,7 @@ namespace Remote
                 }
 
                 // Adicionar os nomes dos containers ao ComboBox
+                // Adiciona os containers ao ComboBox
                 foreach (XmlNode item in list)
                 {
                     containerComboBox.Items.Add(item.InnerText);
@@ -98,16 +111,21 @@ namespace Remote
         }
 
 
+        // Evento acionado ao clicar no ComboBox de aplicações
         private void appComboBox_MouseClick(object sender, MouseEventArgs e)
         {
+            // Atualiza a lista de aplicações
             GetApplications();
         }
 
+        // Evento acionado ao selecionar uma aplicação
         private void appComboBox_SelectedIndexChanged(object sender, EventArgs e)
         {
+            // Atualiza a lista de containers
             GetContainersFromApplication();
         }
 
+        // Evento acionado ao clicar no botão "ON"
         private void onButton_Click(object sender, EventArgs e)
         {
             try
@@ -118,6 +136,7 @@ namespace Remote
                     return;
                 }
 
+                // Cria um registro com conteúdo "ON"
                 Middleware.Models.Record record = new Middleware.Models.Record
                 {
                     Content = "ON",
@@ -127,6 +146,7 @@ namespace Remote
                 string application = appComboBox.SelectedItem.ToString();
                 string container = containerComboBox.SelectedItem.ToString();
 
+                // Cria uma requisição POST para enviar o registro
                 var request = new RestRequest($"/api/somiod/{application}/{container}", Method.Post);
                 request.AddHeader("Content-Type", "application/xml");
                 request.AddHeader("somiod-locate", "record");
@@ -152,7 +172,7 @@ namespace Remote
 
 
 
-
+        // Evento acionado ao clicar no botão "OFF"
         private void offButton_Click(object sender, EventArgs e)
         {
             try
@@ -164,6 +184,7 @@ namespace Remote
                 }
 
                 // Criação do registro
+                // Cria um registro com conteúdo "OFF"
                 Middleware.Models.Record record = new Middleware.Models.Record
                 {
                     Content = "OFF",
@@ -174,6 +195,7 @@ namespace Remote
                 string container = containerComboBox.SelectedItem.ToString();
 
                 // Criação do request
+                // Cria uma requisição POST para enviar o registro
                 var request = new RestRequest($"/api/somiod/{application}/{container}", Method.Post);
                 request.AddHeader("Content-Type", "application/xml");
                 request.AddXmlBody(record);

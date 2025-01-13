@@ -14,8 +14,11 @@ namespace television
         [STAThread]
         static void Main()
         {
+            // Ativa estilos visuais para a aplicação
             Application.EnableVisualStyles();
+            // Configura a renderização de texto
             Application.SetCompatibleTextRenderingDefault(false);
+            // Executa o formulário principal
             Application.Run(new Television());
         }
     }

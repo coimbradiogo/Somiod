@@ -1,6 +1,8 @@
 using System.Xml.Serialization;
 using System;
 
+// Modela as propriedades de uma aplicação e é serializável em XML para troca de dados
+
 namespace Middleware.Models
 {
 [XmlRoot("application")]

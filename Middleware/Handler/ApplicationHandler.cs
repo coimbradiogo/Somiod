@@ -9,9 +9,10 @@ namespace Middleware.Handler
     {
         static string connStr = Properties.Settings.Default.connStr;
 
+        // Método para buscar todas as aplicações no banco de dados
         public static List<Application> GetAllApplications()
         {
-            //Creating list of apps and SQL querry
+            // Cria uma lista para armazenar as aplicações
             List<Application> listOfApps = new List<Application>();
             string queryString = "SELECT * FROM Application";
 
@@ -21,12 +22,12 @@ namespace Middleware.Handler
             {
                 try
                 {
-                    //Opening connection
+                    // Abre a conexão com o banco de dados
                     connection.Open();
                     //Instacing reader
                     using (SqlDataReader reader = command.ExecuteReader())
                     {
-                        //While it reades, creates that application and adds it to the list
+                        // Lê os dados da tabela e adiciona à lista
                         while (reader.Read())
                         {
                             Application app = new Application
@@ -45,10 +46,11 @@ namespace Middleware.Handler
                     throw new ApplicationException("Error retrieving application from the database.", ex);
                 }
             }
-            //Returns the list with the application read in the DB
+            // Retorna a lista de aplicações
             return listOfApps;
         }
 
+        // Método para buscar uma aplicação específica pelo nome
         public static Application GetApplicationFromDatabase(string name)
         {
             //Creating SQL querry string
@@ -57,11 +59,11 @@ namespace Middleware.Handler
             using (SqlConnection connection = new SqlConnection(connStr))
             using (SqlCommand command = new SqlCommand(queryString, connection))
             {
-                //Add parameter name
+                // Adiciona o parâmetro
                 command.Parameters.AddWithValue("@name", name);
                 try
                 {
-                    //Opening SQL connecting
+                    // Abre a conexão com o banco de dados
                     connection.Open();
                     //Instances reader
                     using (SqlDataReader reader = command.ExecuteReader())
@@ -80,6 +82,7 @@ namespace Middleware.Handler
                         }
                         else
                         {
+                            // Retorna null se a aplicação não for encontrada
                             return null;
                         }
                     }
@@ -91,13 +94,14 @@ namespace Middleware.Handler
             }
         }
 
+        // Método para inserir uma nova aplicação no banco de dados
         public static Application PostToDatabase(Application application)
         {
             //Replace empty spaces
 
             string newApplicationName;
-            
-            //Checks if the application already exists
+
+            // Verifica se a aplicação já existe ou se o nome é nulo
             if ( application.Name == null || GetApplicationFromDatabase(application.Name) != null)
             {
                 string baseName = "application";
@@ -118,16 +122,17 @@ namespace Middleware.Handler
 
                 try
                 {
-                    //Opens the connection to the DB
+                    // Abre a conexão
                     connection.Open();
                     //Checks if rows were affected
-                    int rowsAffected = command.ExecuteNonQuery();
+                    int rowsAffected = command.ExecuteNonQuery(); // Executa o comando SQL
                     //If not then the application didnt post
                     if (rowsAffected == 0)
                     {
                         throw new Exception("No rows were affected by the insert operation.");
                     }
                     //Searches the app in DB and returns it to newApp and adds the res_type
+                    // Busca a aplicação inserida
                     Application newApp = GetApplicationFromDatabase(newApplicationName);
                     newApp.Res_type = "application";
                     return newApp;
@@ -139,6 +144,7 @@ namespace Middleware.Handler
             }
         }
 
+        // Método para atualizar uma aplicação existente
         public static Application UpdateToDatabase(string currentName, Application newApplication)
         {
 
@@ -159,10 +165,12 @@ namespace Middleware.Handler
 
                 try
                 {
-                    //Opens connection and executes the command
+                    // Abre a conexão
                     connection.Open();
+                    // Executa o comando SQL
                     command.ExecuteNonQuery();
                     //Gets the app from the DB and changes the res_type
+                    // Busca a aplicação atualizada
                     Application updatedApp = GetApplicationFromDatabase(newApplicationName);
                     updatedApp.Res_type = "application";
                     return updatedApp;
@@ -175,6 +183,7 @@ namespace Middleware.Handler
             }
         }
 
+        // Método para deletar uma aplicação
         public static void DeleteFromDatabase(string name)
         {
             //Checks if the application exists
@@ -184,6 +193,7 @@ namespace Middleware.Handler
                 throw new Exception("Application does not exist.");
             }
             //Checks if it has containers and deletes them if so
+            // Deleta todos os containers associados à aplicação
             List<Containers> containers = (List<Containers>)ContainerHandler.GetAllContainersByParentIDInDatabase(app.Id);
             if (containers != null)
             {

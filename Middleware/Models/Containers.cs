@@ -4,6 +4,8 @@ using System.Linq;
 using System.Web;
 using System.Xml.Serialization;
 
+// Modela containers dentro de uma aplicação, permitindo a organização de registos
+
 namespace Middleware.Models
 {
     [XmlRoot("container")]

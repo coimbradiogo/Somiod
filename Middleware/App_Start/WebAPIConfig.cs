@@ -10,19 +10,21 @@ namespace Middleware
     {
         public static void Register(HttpConfiguration config)
         {
-            // Remove the JSON formatter remove if needed this allow to return XMl even without Accept: application/xml
+            // Remove o JSON como formato de resposta, forçando o uso de XML
             config.Formatters.Remove(config.Formatters.JsonFormatter);
-            // Set the default response type to XML
+            // Define o XML como formato padrão de resposta
             config.Formatters.XmlFormatter.UseXmlSerializer = true;
-            // Web API configuration and services
 
-            // Web API routes
+            // Configuração e serviços do Web API
+
+            // Habilita rotas baseadas em atributos nos controllers
             config.MapHttpAttributeRoutes();
 
+            // Define a rota padrão
             config.Routes.MapHttpRoute(
                 name: "DefaultApi",
                 routeTemplate: "api/{controller}/{id}",
-                defaults: new { id = RouteParameter.Optional }
+                defaults: new { id = RouteParameter.Optional } // O parâmetro 'id' é opcional
             );
         }
     }

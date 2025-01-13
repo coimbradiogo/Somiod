@@ -14,6 +14,7 @@ namespace Middleware.Handler
     {
         static string connStr = Properties.Settings.Default.connStr;
 
+        // Método para inserir um registro no banco de dados
         public static int PostToDatabase(Record record, string application_name, string container_name, string name)
         {
             int idInserted = -1;
@@ -23,6 +24,7 @@ namespace Middleware.Handler
                 Console.WriteLine("Starting database insertion...");
 
                 // Parse XML content
+                // Parse o conteúdo XML
                 XmlDocument doc = new XmlDocument();
                 doc.LoadXml(record.Content);
 
@@ -68,7 +70,7 @@ namespace Middleware.Handler
 
 
 
-
+        // Método para buscar o último registro inserido em um container
         public static Record GetLastInsertedInDatabaseByContainer(int container_id)
         {
             Console.WriteLine($"Retrieving last record for container ID: {container_id}");
@@ -113,7 +115,7 @@ namespace Middleware.Handler
 
 
 
-
+        // Método para buscar um registro específico do banco de dados
         public static Record GetRecordFromDatabase(string application_name, string container_name, int record_id)
         {
             // Establish database connection
@@ -178,6 +180,8 @@ namespace Middleware.Handler
                 }
             }
         }
+
+        // Método para deletar um registro do banco de dados
         public static void DeleteFromDatabase(string application_name, string container_name, string record_name)
         {
             // Find the record
@@ -215,6 +219,7 @@ namespace Middleware.Handler
             }
         }
 
+        // Método para buscar todos os registros de um container
         public static List<Record> GetAllRecordFromContainer(string application_name, string container_name)
         {
             // Creates a list for all record entries
@@ -266,6 +271,7 @@ namespace Middleware.Handler
             return recordList;
         }
 
+        // Método para buscar um registro pelo nome
         public static Record GetRecordByName(string application_name, string container_name, string record_name)
         {
             // Establish database connection
@@ -332,6 +338,8 @@ namespace Middleware.Handler
             }
         }
 
+
+        // Método para publicar dados no Mosquitto
         public static void PublishDataToMosquitto(string application_name, string container_name, Record record, string eventMqt)
         {
             try

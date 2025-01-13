@@ -4,6 +4,8 @@ using System.Linq;
 using System.Web;
 using System.Xml.Serialization;
 
+// Modela entradas de dados em um container, permitindo o armazenamento estruturado
+
 namespace Middleware.Models
 {
     [XmlRoot("record")]
